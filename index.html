@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Duta Mulia, S.T. — Portofolio Geodesi, GIS &amp; WebGIS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body class="bg-[#fafafa] text-neutral-800 text-sm font-sans antialiased selection:bg-neutral-900 selection:text-white">
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Topbar Minimalis -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-semibold text-sm tracking-tight text-neutral-900 shrink-0">
+        Kevin Duta Mulia
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs sm:text-sm font-medium text-neutral-600">
+        <a href="#projects" class="hover:text-neutral-900 transition-colors">Portofolio</a>
+        <a href="#career-map-section" class="hover:text-neutral-900 transition-colors">Peta Lokasi</a>
+        <a href="#experience" class="hover:text-neutral-900 transition-colors">Pengalaman</a>
+        <a href="#contact" class="hover:text-neutral-900 transition-colors">Hubungi Saya</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openCVModal()" class="px-3 py-1.5 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-white text-xs sm:text-sm font-medium text-neutral-700 transition-colors">
+          Lihat CV
+        </button>
+        <a href="assets/docs/cv/CV_Kevin_Duta_Mulia.pdf" download class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium transition-colors">
+          Unduh CV
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigasi Cepat Ponsel -->
+    <nav aria-label="Navigasi bagian" class="md:hidden flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap border-t border-neutral-200/70 px-5 py-2.5 text-xs font-medium text-neutral-600">
+      <a href="#projects" class="hover:text-neutral-900 transition-colors">Portofolio</a>
+      <a href="#career-map-section" class="hover:text-neutral-900 transition-colors">Peta Lokasi</a>
+      <a href="#experience" class="hover:text-neutral-900 transition-colors">Pengalaman</a>
+      <a href="#contact" class="hover:text-neutral-900 transition-colors">Hubungi Saya</a>
+    </nav>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-5 py-12 space-y-16">
+
+    <!-- 1. Hero / Profil -->
+    <section class="pt-2 pb-4 border-b border-neutral-200">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-8 pb-10">
+        <div class="space-y-4 max-w-2xl">
+          <p class="text-xs font-semibold tracking-wider uppercase text-neutral-500">
+            GEODESI &bull; GIS &bull; WEBGIS
+          </p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 leading-tight">
+            Kevin Duta Mulia, S.T.
+          </h1>
+          <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
+            Lulusan Teknik Geodesi UGM dengan pengalaman survei, pemetaan, dan analisis spasial. Saya mengolah data lapangan menjadi peta dan WebGIS untuk mendukung perencanaan wilayah dan pengelolaan aset.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" class="px-4 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium transition-colors">
+              Lihat Portofolio
+            </a>
+            <a href="#contact" class="px-4 py-2 rounded-lg border border-neutral-300 hover:border-neutral-400 bg-white text-neutral-800 text-xs sm:text-sm font-medium transition-colors">
+              Hubungi Saya
+            </a>
+          </div>
+        </div>
+
+        <div class="shrink-0">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-neutral-100 border border-neutral-200 flex items-center justify-center">
+            <img src="assets/img/profile/profile.jpg" alt="Foto profil Kevin Duta Mulia"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                 class="w-full h-full object-cover" />
+            <span style="display:none;" class="text-xl font-semibold text-neutral-700">KDM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Portofolio Geospasial -->
+    <section id="projects" class="scroll-mt-28 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1 max-w-xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">PROYEK &amp; KARYA</p>
+          <h2 class="text-xl font-bold tracking-tight text-neutral-900">Portofolio Geospasial</h2>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Kumpulan proyek pemetaan, analisis spasial, pengembangan WebGIS, dan dokumentasi lapangan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="portfolio-filters">
+          <button onclick="filterPortfolio('all')" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-neutral-900 text-white">Semua</button>
+          <button onclick="filterPortfolio('webgis')" data-filter="webgis" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-neutral-300 text-neutral-700 hover:text-neutral-900">WebGIS</button>
+          <button onclick="filterPortfolio('laporan')" data-filter="laporan" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-neutral-300 text-neutral-700 hover:text-neutral-900">Penelitian &amp; Akademik</button>
+          <button onclick="filterPortfolio('galeri')" data-filter="galeri" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-neutral-300 text-neutral-700 hover:text-neutral-900">Galeri</button>
+        </div>
+      </div>
+
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. Peta Lokasi Kerja & Proyek -->
+    <section id="career-map-section" class="scroll-mt-28 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div class="max-w-2xl space-y-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Sebaran Wilayah</p>
+          <h2 class="text-xl font-bold tracking-tight text-neutral-900">Peta Lokasi Kerja &amp; Proyek</h2>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Lokasi penugasan, survei lapangan, dan proyek geospasial yang pernah dikerjakan.
+          </p>
+          <p id="career-map-status" class="text-xs text-neutral-500 pt-0.5">
+            Memuat lokasi…
+          </p>
+        </div>
+        <button onclick="resetCareerMap()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-50 text-xs sm:text-sm font-medium text-neutral-800 transition-colors shrink-0">
+          Reset Peta
+        </button>
+      </div>
+      <div id="career-map" class="w-full h-[360px] rounded-xl border border-neutral-200 overflow-hidden bg-neutral-100 z-10"></div>
+    </section>
+
+    <!-- 4. Pengalaman Profesional, Pendidikan & Keahlian -->
+    <section id="experience" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-10 pt-2 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+          <h2 class="text-xl font-bold tracking-tight text-neutral-900">Pengalaman Profesional</h2>
+          <button onclick="openCVModal()" class="text-xs sm:text-sm font-medium text-neutral-700 hover:text-neutral-900">
+            Versi cetak &rarr;
+          </button>
+        </div>
+        <div id="experience-list" class="space-y-6"></div>
+        <div id="experience-toggle-wrap" class="pt-1"></div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-8">
+        <div class="space-y-4">
+          <h2 class="text-xl font-bold tracking-tight text-neutral-900 border-b border-neutral-200 pb-3">Pendidikan</h2>
+          <div class="space-y-4 text-sm">
+            <div class="p-4 rounded-xl bg-white border border-neutral-200 space-y-1.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-semibold text-neutral-900">Universitas Gadjah Mada</span>
+                <span class="text-xs text-neutral-500">2018–2025</span>
+              </div>
+              <div class="font-medium text-neutral-700">S-1 Teknik Geodesi</div>
+              <p class="text-neutral-600 leading-relaxed pt-1">
+                Penelitian tugas akhir memetakan wilayah layanan depo sampah dan mengoptimalkan rute pengangkutan berbasis <em>Vehicle Routing Problem (VRP)</em> di Kota Yogyakarta, lalu dipresentasikan kepada Wali Kota dan Bappeda.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-neutral-200 flex items-baseline justify-between gap-2">
+              <div>
+                <div class="font-semibold text-neutral-900">SMA Negeri 8 Yogyakarta</div>
+                <div class="text-neutral-600 mt-0.5">MIPA</div>
+              </div>
+              <span class="text-xs text-neutral-500">2015–2018</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="text-xl font-bold tracking-tight text-neutral-900 border-b border-neutral-200 pb-3">Keahlian</h2>
+          <div id="skills-list" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Kontak & Media Sosial -->
+    <section id="contact" class="scroll-mt-28 pt-8 border-t border-neutral-200">
+      <div class="bg-white rounded-xl border border-neutral-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-md">
+          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Kontak &amp; Tautan</p>
+          <h2 class="text-xl font-bold tracking-tight text-neutral-900">Hubungi Saya</h2>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Terbuka untuk peluang profesional, kolaborasi proyek geospasial, pengembangan WebGIS, serta diskusi terkait pemetaan dan analisis spasial.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm w-full md:w-auto">
+          <button onclick="copyContact('kevinduta93@gmail.com', 'Email')" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-[#fafafa] text-left transition-colors">
+            <div>
+              <div class="text-xs text-neutral-500">Email</div>
+              <div class="font-medium text-neutral-900 mt-0.5">kevinduta93@gmail.com</div>
+            </div>
+            <i class="fa-regular fa-copy text-neutral-500"></i>
+          </button>
+
+          <button onclick="copyContact('+6285713199316', 'Nomor telepon')" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-[#fafafa] text-left transition-colors">
+            <div>
+              <div class="text-xs text-neutral-500">Telepon / WhatsApp</div>
+              <div class="font-medium text-neutral-900 mt-0.5">+62 857-1319-9316</div>
+            </div>
+            <i class="fa-regular fa-copy text-neutral-500"></i>
+          </button>
+
+          <a href="https://github.com/Kevinduta" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-[#fafafa] transition-colors">
+            <div>
+              <div class="text-xs text-neutral-500">GitHub</div>
+              <div class="font-medium text-neutral-900 mt-0.5">github.com/Kevinduta</div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-neutral-500"></i>
+          </a>
+
+          <a href="https://www.linkedin.com/in/kevindutamulia34" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-[#fafafa] transition-colors">
+            <div>
+              <div class="text-xs text-neutral-500">LinkedIn</div>
+              <div class="font-medium text-neutral-900 mt-0.5">Kevin Duta Mulia</div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-neutral-500"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-neutral-200 bg-white py-6 text-center text-xs sm:text-sm text-neutral-600">
+    &copy; 2026 &bull; Kevin Duta Mulia
+  </footer>
+
+  <!-- Modal 1: Preview WebGIS / PDF / Galeri / Dokumen Pengalaman -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-neutral-950/60 backdrop-blur-[2px] p-3 sm:p-6">
+    <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-neutral-200">
+      <div class="px-5 py-3.5 border-b border-neutral-200 flex items-center justify-between gap-3 bg-white">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="preview-badge" class="px-2.5 py-0.5 rounded bg-neutral-100 text-neutral-800 text-xs font-medium shrink-0">WebGIS</span>
+          <h3 id="preview-title" class="font-semibold text-sm text-neutral-900 truncate">Judul</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="preview-external-link" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium">
+            Buka Penuh
+          </a>
+          <button onclick="closePreviewModal()" class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="preview-body" class="flex-1 overflow-y-auto p-4 sm:p-5 bg-[#fafafa] space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Ringkasan CV Cetak -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-neutral-950/60 backdrop-blur-[2px] p-3 sm:p-6">
+    <div class="cv-modal-shell bg-white rounded-xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-neutral-200">
+      <div class="no-print px-5 py-3.5 border-b border-neutral-200 flex items-center justify-between bg-white">
+        <span class="font-semibold text-sm text-neutral-900">Ringkasan CV</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium">
+            Cetak
+          </button>
+          <button onclick="closeCVModal()" class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="cv-print-area" class="flex-1 overflow-y-auto p-6 sm:p-8 text-sm text-neutral-800 space-y-6">
+        <div class="border-b border-neutral-900 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 class="text-xl font-bold text-neutral-900">KEVIN DUTA MULIA, S.T.</h1>
+            <p class="text-neutral-600 mt-0.5">Lulusan Teknik Geodesi UGM &bull; GIS &amp; WebGIS</p>
+          </div>
+          <div class="sm:text-right text-neutral-600 text-xs sm:text-sm space-y-0.5">
+            <div>Yogyakarta, 55165</div>
+            <div>kevinduta93@gmail.com &bull; +62 857-1319-9316</div>
+          </div>
+        </div>
+        <p class="leading-relaxed text-neutral-700">
+          Lulusan Teknik Geodesi UGM dengan pengalaman survei, pemetaan, dan analisis spasial. Saya mengolah data lapangan menjadi peta dan WebGIS untuk mendukung perencanaan wilayah dan pengelolaan aset.
+        </p>
+        <div id="cv-modal-exp-container" class="space-y-4"></div>
+        <div id="cv-modal-edu-container" class="space-y-3 pt-2 border-t border-neutral-200">
+          <h2 class="font-bold uppercase tracking-wide text-xs text-neutral-900">Pendidikan</h2>
+          <div class="space-y-2 text-sm">
+            <div class="cv-entry">
+              <div class="font-semibold text-neutral-900">Universitas Gadjah Mada — S-1 Teknik Geodesi (2018–2025)</div>
+              <p class="text-neutral-600">Pemetaan wilayah layanan depo sampah dan optimasi rute pengangkutan berbasis VRP di Kota Yogyakarta; dipresentasikan kepada Wali Kota dan Bappeda.</p>
+            </div>
+            <div class="cv-entry">
+              <div class="font-semibold text-neutral-900">SMA Negeri 8 Yogyakarta — MIPA (2015–2018)</div>
+            </div>
+          </div>
+        </div>
+        <div id="cv-modal-skills-container" class="space-y-2 pt-2 border-t border-neutral-200"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
