@@ -53,7 +53,7 @@ const PORTFOLIO_ITEMS = [
       { src: 'assets/img/field-docs/skripsi-01.jpg', caption: 'Kajian & pemetaan depo sampah' },
       { src: 'assets/img/field-docs/skripsi-02.jpg', caption: 'Analisis rute pengangkutan' }
     ],
-    thumb: 'assets/img/thumbs/skripsi.jpg',
+    thumb: 'assets/img/thumbs/skripsi.png',
     tags: ['VRP', 'Analisis Jaringan', 'Skripsi'],
     description:
       'Memetakan wilayah layanan depo sampah dan mengoptimalkan rute pengangkutan berbasis Vehicle Routing Problem (VRP) di Kota Yogyakarta.'
@@ -70,22 +70,26 @@ const PORTFOLIO_ITEMS = [
       { src: 'assets/img/field-docs/kp-01.jpg', caption: 'Survei GNSS berbasis CORS di lapangan' },
       { src: 'assets/img/field-docs/kp-02.jpg', caption: 'Pengolahan data bidang tanah & GeoKKP' }
     ],
-    thumb: 'assets/img/thumbs/kerja-praktik.jpg',
-    tags: ['GNSS CORS', 'PTSL', 'AutoCAD / GeoKKP'],
+    thumb: 'assets/img/thumbs/kerja-praktik.png',
+    tags: ['GNSS', 'PTSL', 'AutoCAD', 'PTSL',],
     description:
       'Mencakup pengukuran GNSS CORS, validasi lebih dari 500 bidang tanah PTSL, penyusunan SU-el, dan sinkronisasi data kadaster di GeoKKP.'
   },
   {
     id: 'portofolio-sketchup',
     type: 'galeri',
-    status: 'Galeri Gambar',
+    status: 'Gambar dan Dokumen',
     title: 'Pemodelan 3D SketchUp',
-    location: 'Yogyakarta',
-    year: '2025–2026',
+    docs: [
+      { label: 'Booklet Kota Tua', url: 'assets/img/field-docs/booklet-kota-tua.pdf' },
+      { label: 'Kota Tua, Lebih Muda', url: 'assets/img/field-docs/kota-tua-lebih-muda.pdf' }
+    ],
     gallery: [
-      { src: 'assets/img/field-docs/sketchup-01.png', caption: 'Model 3D bangunan / objek 01' },
-      { src: 'assets/img/field-docs/sketchup-02.png', caption: 'Model 3D bangunan / objek 02' },
-      { src: 'assets/img/field-docs/sketchup-03.jpg', caption: 'Detail pemodelan SketchUp' }
+      { src: 'assets/img/field-docs/sketchup-01.jpg', caption: 'Model 3D Gedung FKG UGM' },
+      { src: 'assets/img/field-docs/sketchup-02.jpg', caption: 'Model 3D Rumah 1' },
+      { src: 'assets/img/field-docs/sketchup-03.jpg', caption: 'Model 3D Rumah 2' },
+      { src: 'assets/img/field-docs/sketchup-04.jpg', caption: 'Model 3D Rumah 3' },
+      { src: 'assets/img/field-docs/sketchup-05.jpg', caption: 'Model 3D Event Kelurahan' }
     ],
     thumb: 'assets/img/thumbs/sketchup.jpg',
     tags: ['SketchUp', '3D Modeling'],
@@ -557,13 +561,9 @@ function openPreviewModal(id) {
       ${renderGalleryBlock(item.gallery)}
       ${descBox}
     `;
-  } else if (Array.isArray(item.docs)) {
-    body.innerHTML = `
-      ${renderDocumentsBlock(item.docs)}
-      ${descBox}
-    `;
   } else {
     body.innerHTML = `
+      ${renderDocumentsBlock(item.docs)}
       ${renderGalleryBlock(item.gallery)}
       ${descBox}
     `;
