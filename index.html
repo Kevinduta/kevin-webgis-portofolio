@@ -48,7 +48,7 @@
         <button onclick="openCVModal()" class="px-3 py-1.5 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-white text-xs sm:text-sm font-medium text-neutral-700 transition-colors">
           Lihat CV
         </button>
-        <a href="assets/docs/cv/CV_Kevin_Duta_Mulia.pdf" download class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium transition-colors">
+        <a href="assets/docs/cv/CV_Kevin_Duta_Mulia.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium transition-colors">
           Unduh CV
         </a>
       </div>
@@ -67,7 +67,7 @@
 
     <!-- 1. Hero / Profil -->
     <section class="pt-2 pb-4 border-b border-neutral-200">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-8 pb-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10">
         <div class="space-y-4 max-w-2xl">
           <p class="text-xs font-semibold tracking-wider uppercase text-neutral-500">
             GEODESI &bull; GIS &bull; WEBGIS
@@ -76,8 +76,16 @@
             Kevin Duta Mulia, S.T.
           </h1>
           <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
-            Lulusan Teknik Geodesi UGM dengan pengalaman survei, pemetaan, dan analisis spasial. Saya mengolah data lapangan menjadi peta dan WebGIS untuk mendukung perencanaan wilayah dan pengelolaan aset.
+            Sarjana Teknik Geodesi UGM dengan pengalaman mengolah data geospasial, mulai dari survei lapangan (GNSS dan terestris), pengelolaan basis data spasial, dan analisis jaringan, hingga penyusunan peta dan WebGIS untuk perencanaan berbasis data.
           </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs text-neutral-600">
+            <span class="px-2.5 py-1 rounded-md bg-white border border-neutral-200">SIG &amp; Analisis Spasial</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-neutral-200">Pengembangan WebGIS</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-neutral-200">Analisis Jaringan &amp; Optimasi Rute</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-neutral-200">Basis Data Spasial</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-neutral-200">Survei GNSS &amp; Terestris</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-neutral-200">Pemetaan Tematik</span>
+          </div>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#projects" class="px-4 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium transition-colors">
               Lihat Portofolio
@@ -88,13 +96,26 @@
           </div>
         </div>
 
-        <div class="shrink-0">
-          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-neutral-100 border border-neutral-200 flex items-center justify-center">
-            <img src="assets/img/profile/profile.JPG" alt="Foto profil Kevin Duta Mulia"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        <div class="shrink-0 flex flex-col items-center gap-3 self-center md:self-auto">
+          <div class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full overflow-hidden bg-neutral-100 border border-neutral-200 flex items-center justify-center">
+            <img id="profile-slider-img"
+                 src="assets/img/profile/profile-01.JPG"
+                 alt="Foto profil Kevin Duta Mulia"
+                 onerror="handleProfileImgError(this)"
                  class="w-full h-full object-cover" />
-            <span style="display:none;" class="text-xl font-semibold text-neutral-700">KDM</span>
+            <span id="profile-slider-fallback" style="display:none;" class="text-xl font-semibold text-neutral-700">KDM</span>
+
+            <button type="button" onclick="prevProfilePhoto()" aria-label="Foto profil sebelumnya"
+                    class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-neutral-200 text-neutral-800 flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button type="button" onclick="nextProfilePhoto()" aria-label="Foto profil berikutnya"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-neutral-200 text-neutral-800 flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
           </div>
+
+          <div id="profile-slider-dots" class="flex items-center gap-2"></div>
         </div>
       </div>
     </section>
@@ -160,18 +181,18 @@
           <div class="space-y-4 text-sm">
             <div class="p-4 rounded-xl bg-white border border-neutral-200 space-y-1.5">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-neutral-900">Universitas Gadjah Mada</span>
+                <span class="font-semibold text-neutral-900">Universitas Gadjah Mada, Sleman</span>
                 <span class="text-xs text-neutral-500">2018–2025</span>
               </div>
-              <div class="font-medium text-neutral-700">S-1 Teknik Geodesi</div>
+              <div class="font-medium text-neutral-700">Sarjana Teknik Geodesi</div>
               <p class="text-neutral-600 leading-relaxed pt-1">
-                Penelitian tugas akhir memetakan wilayah layanan depo sampah dan mengoptimalkan rute pengangkutan berbasis <em>Vehicle Routing Problem (VRP)</em> di Kota Yogyakarta, lalu dipresentasikan kepada Wali Kota dan Bappeda.
+                Skripsi: Pemetaan Wilayah Layanan Depo Sampah dan Optimasi Rute Pengangkutan Sampah berbasis <em>Vehicle Routing Problem (VRP)</em> di Kota Yogyakarta.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-neutral-200 flex items-baseline justify-between gap-2">
               <div>
                 <div class="font-semibold text-neutral-900">SMA Negeri 8 Yogyakarta</div>
-                <div class="text-neutral-600 mt-0.5">MIPA</div>
+                <div class="text-neutral-600 mt-0.5">Matematika dan Ilmu Pengetahuan Alam (MIPA)</div>
               </div>
               <span class="text-xs text-neutral-500">2015–2018</span>
             </div>
@@ -277,7 +298,7 @@
         <div class="border-b border-neutral-900 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <h1 class="text-xl font-bold text-neutral-900">KEVIN DUTA MULIA, S.T.</h1>
-            <p class="text-neutral-600 mt-0.5">Lulusan Teknik Geodesi UGM &bull; GIS &amp; WebGIS</p>
+            <p class="text-neutral-600 mt-0.5">Sarjana Teknik Geodesi UGM &bull; GIS, Analisis Spasial &amp; WebGIS</p>
           </div>
           <div class="sm:text-right text-neutral-600 text-xs sm:text-sm space-y-0.5">
             <div>Yogyakarta, 55165</div>
@@ -285,15 +306,15 @@
           </div>
         </div>
         <p class="leading-relaxed text-neutral-700">
-          Lulusan Teknik Geodesi UGM dengan pengalaman survei, pemetaan, dan analisis spasial. Saya mengolah data lapangan menjadi peta dan WebGIS untuk mendukung perencanaan wilayah dan pengelolaan aset.
+          Sarjana Teknik Geodesi UGM dengan pengalaman mengolah data geospasial, mulai dari survei lapangan (GNSS dan terestris), pengelolaan basis data spasial, dan analisis jaringan, hingga penyusunan peta dan WebGIS. Pernah bekerja di instansi pemerintah, konsultan, dan lembaga penelitian dengan data pertanahan, aset daerah, dan infrastruktur, serta mempresentasikan hasilnya kepada DPRD, Bappeda, dan Wali Kota sebagai dasar perencanaan berbasis data.
         </p>
         <div id="cv-modal-exp-container" class="space-y-4"></div>
         <div id="cv-modal-edu-container" class="space-y-3 pt-2 border-t border-neutral-200">
           <h2 class="font-bold uppercase tracking-wide text-xs text-neutral-900">Pendidikan</h2>
           <div class="space-y-2 text-sm">
             <div class="cv-entry">
-              <div class="font-semibold text-neutral-900">Universitas Gadjah Mada — S-1 Teknik Geodesi (2018–2025)</div>
-              <p class="text-neutral-600">Pemetaan wilayah layanan depo sampah dan optimasi rute pengangkutan berbasis VRP di Kota Yogyakarta; dipresentasikan kepada Wali Kota dan Bappeda.</p>
+              <div class="font-semibold text-neutral-900">Universitas Gadjah Mada, Sleman — Sarjana Teknik Geodesi (2018–2025)</div>
+              <p class="text-neutral-600">Skripsi: Pemetaan Wilayah Layanan Depo Sampah dan Optimasi Rute Pengangkutan Sampah berbasis Vehicle Routing Problem (VRP) di Kota Yogyakarta. Hasil penelitian dipresentasikan kepada Wali Kota dan Bappeda Kota Yogyakarta sebagai bahan pertimbangan kebijakan pengelolaan sampah.</p>
             </div>
             <div class="cv-entry">
               <div class="font-semibold text-neutral-900">SMA Negeri 8 Yogyakarta — MIPA (2015–2018)</div>

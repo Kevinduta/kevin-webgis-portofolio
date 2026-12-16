@@ -1,8 +1,32 @@
-.DS_Store
+# OS & editor
 Thumbs.db
-*.log
+Desktop.ini
+.DS_Store
+*.swp
+*.swo
+*~
+
+# File sementara / metadata / cadangan QGIS & CAD
+*.qmd
+*.qgz~
+*.qgs~
 *.bak
 *.tmp
-projects/webgis-macan-putih/
-projects/webgis-jalan-jogja/
-desktop.ini
+*.log
+
+# File mentah / arsip besar lokal (sesuaikan jika tidak dipakai WebGIS)
+*.zip
+*.rar
+*.7z
+*.tif
+*.tiff
+*.ecw
+*.las
+*.laz
+*.gpkg-wal
+*.gpkg-shm
+
+# Folder lokal jika ada
+node_modules/
+__pycache__/
+.venv/

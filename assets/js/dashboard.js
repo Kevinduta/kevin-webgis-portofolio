@@ -32,7 +32,7 @@ const PORTFOLIO_ITEMS = [
     type: 'webgis',
     status: 'Dalam Pengembangan',
     title: 'WebGIS Kelurahan Muja Muju',
-    location: 'Yogyakarta',
+    location: 'Kota Yogyakarta',
     year: '2026',
     url: 'projects/webgis-muja-muju/index.html',
     repoUrl: '',
@@ -40,6 +40,20 @@ const PORTFOLIO_ITEMS = [
     tags: ['Aset & Infrastruktur', 'Kelurahan'],
     description:
       'Membangun peta inventarisasi lebih dari 500 aset dan infrastruktur kelurahan sebagai acuan prioritas pembangunan wilayah.'
+  },
+  {
+    id: 'webgis-indonesia-radar-coverage',
+    type: 'webgis',
+    status: 'Dalam Pengembangan',
+    title: 'WebGIS Indonesia Radar Coverage',
+    location: 'Indonesia',
+    year: '2026',
+    url: '',
+    repoUrl: '',
+    thumb: '',
+    tags: ['WebGIS', 'Radar Coverage'],
+    description:
+      'Visualisasi spasial cakupan radar di Indonesia yang sedang dalam tahap pengembangan.'
   },
   {
     id: 'skripsi-vrp',
@@ -50,13 +64,26 @@ const PORTFOLIO_ITEMS = [
     year: '2025',
     pdfUrl: 'assets/docs/pdf/skripsi-vrp-sampah-yogyakarta.pdf',
     gallery: [
-      { src: 'assets/img/field-docs/skripsi-01.jpg', caption: 'Kajian & pemetaan depo sampah' },
-      { src: 'assets/img/field-docs/skripsi-02.jpg', caption: 'Analisis rute pengangkutan' }
+      { src: 'assets/img/field-docs/skripsi-01.jpg', caption: 'Sidang Skripsi' },
+      { src: 'assets/img/field-docs/skripsi-02.jpg', caption: 'Sidang Skripsi' },
+      { src: 'assets/img/field-docs/skripsi-03.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-04.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-05.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-06.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-07.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-08.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-09.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-10.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-11.jpg', caption: 'Survei lokasi Unit Pengolahan Sampah' },
+      { src: 'assets/img/field-docs/skripsi-12.jpg', caption: 'Survei rute armada truk sampah' },
+      { src: 'assets/img/field-docs/skripsi-13.jpg', caption: 'Survei rute armada truk sampah' },
+      { src: 'assets/img/field-docs/skripsi-14.jpg', caption: 'Survei lokasi Depo/TPS' },
+      { src: 'assets/img/field-docs/skripsi-15.jpg', caption: 'Survei lokasi Depo/TPS' }
     ],
     thumb: 'assets/img/thumbs/skripsi.png',
     tags: ['VRP', 'Analisis Jaringan', 'Skripsi'],
     description:
-      'Memetakan wilayah layanan depo sampah dan mengoptimalkan rute pengangkutan berbasis Vehicle Routing Problem (VRP) di Kota Yogyakarta.'
+      'Pemetaan Wilayah Layanan Depo Sampah dan Optimasi Rute Pengangkutan Sampah berbasis Vehicle Routing Problem (VRP) di Kota Yogyakarta, dipresentasikan kepada Walikota dan Bappeda.'
   },
   {
     id: 'kerja-praktik-atrbpn',
@@ -67,22 +94,56 @@ const PORTFOLIO_ITEMS = [
     year: '2024–2025',
     pdfUrl: 'assets/docs/pdf/laporan-kp-atrbpn-kulon-progo.pdf',
     gallery: [
-      { src: 'assets/img/field-docs/kp-01.jpg', caption: 'Survei GNSS berbasis CORS di lapangan' },
-      { src: 'assets/img/field-docs/kp-02.jpg', caption: 'Pengolahan data bidang tanah & GeoKKP' }
+      { src: 'assets/img/field-docs/kp-01.png', caption: 'Poster output kerja praktik' },
+      { src: 'assets/img/field-docs/kp-02.png', caption: 'Hasil bidang tanah bebas overlap di Kalurahan Banaran' },
+      { src: 'assets/img/field-docs/kp-03.png', caption: 'Hasil bidang tanah bebas overlap di Kalurahan Glagah' }
     ],
     thumb: 'assets/img/thumbs/kerja-praktik.png',
-    tags: ['GNSS', 'PTSL', 'AutoCAD', 'PTSL',],
+    tags: ['GNSS CORS', 'PTSL', 'AutoCAD', 'GeoKKP'],
     description:
-      'Mencakup pengukuran GNSS CORS, validasi lebih dari 500 bidang tanah PTSL, penyusunan SU-el, dan sinkronisasi data kadaster di GeoKKP.'
+      'Penerapan Pengelolaan Data Pertanahan Digital dalam Mendukung Program PTSL di Kabupaten Kulon Progo.'
+  },
+  {
+    id: 'kemah-kerja-pemetaan-situasi',
+    type: 'laporan',
+    status: 'PDF & Dokumentasi',
+    title: 'Kemah Kerja — Pemetaan Situasi Detail (1:500)',
+    location: 'Kab. Kulon Progo',
+    year: '2022',
+    pdfUrl: 'assets/docs/pdf/laporan-kk.pdf',
+    gallery: [
+      { src: 'assets/img/field-docs/kk-01.jpg', caption: 'Peta Situasi Skala 1:500' },
+      { src: 'assets/img/field-docs/kk-02.jpg', caption: 'Kelompok Kemah Kerja' },
+      { src: 'assets/img/field-docs/kk-03.jpg', caption: 'Kelompok Kemah Kerja' },
+      { src: 'assets/img/field-docs/kk-04.jpg', caption: 'Lokasi Kemah Kerja' },
+      { src: 'assets/img/field-docs/kk-05.jpg', caption: 'Penggunaan alat Total Station TOPCON GM-55' },
+      { src: 'assets/img/field-docs/kk-06.jpg', caption: 'Data poligon area kemah kerja' },
+      { src: 'assets/img/field-docs/kk-07.jpg', caption: 'Data poligon area kemah kerja' },
+      { src: 'assets/img/field-docs/kk-08.jpg', caption: 'Data poligon area kemah kerja' },
+      { src: 'assets/img/field-docs/kk-09.jpg', caption: 'Data poligon area kemah kerja' }
+    ],
+    thumb: 'assets/img/field-docs/kk-01.jpg',
+    tags: ['Total Station', 'Peta Situasi 1:500', 'Civil 3D', 'QGIS'],
+    description:
+      'Survei terestris menggunakan Total Station TOPCON GM-55 untuk pemetaan situasi detail skala 1:500 seluas ±3–4 ha di Kalibawang, Kulon Progo, dengan pengolahan kontur di AutoCAD Civil 3D dan uji akurasi CE90 = 0,119 m di QGIS.',
+    detailBullets: [
+      'Melaksanakan survei terestris menggunakan Total Station TOPCON GM-55 pada area persawahan terasering dan permukiman seluas ±3–4 hektare di Kapanewon Kalibawang, Kabupaten Kulon Progo (Januari 2022).',
+      'Melakukan kalibrasi instrumen (kesalahan kolimasi -0,2", indeks vertikal 0,3") serta pengukuran Kerangka Kontrol Horizontal (KKH) poligon tertutup 7 titik sepanjang 631,63 m metode Bowditch dengan ketelitian penutup linear 1:34.493 (melampaui TOR 1:10.000).',
+      'Mengukur Kerangka Kontrol Vertikal (KKV) metode trigonometris pergi-pulang dengan kesalahan penutup beda tinggi rata-rata 0,011 mm (toleransi 9,54 mm).',
+      'Mengakuisisi ratusan titik detail planimetris dan spot height metode polar pada medan curam dengan beda elevasi hingga 15 meter.',
+      'Mengolah model permukaan TIN dan kontur interval 0,25 m di AutoCAD Civil 3D, serta digitasi atribut (.shp), layouting kartografis (UTM Zona 49S), dan uji akurasi peta (CE90 = 0,119 m, standar SNI Kelas 2) di QGIS.'
+    ]
   },
   {
     id: 'portofolio-sketchup',
     type: 'galeri',
-    status: 'Gambar dan Dokumen',
+    status: 'PDF & Dokumentasi',
     title: 'Pemodelan 3D SketchUp',
+    location: 'Kota Yogyakarta',
+    year: '2019–2026',
     docs: [
-      { label: 'Booklet Kota Tua', url: 'assets/img/field-docs/booklet-kota-tua.pdf' },
-      { label: 'Kota Tua, Lebih Muda', url: 'assets/img/field-docs/kota-tua-lebih-muda.pdf' }
+      { label: 'Booklet Kota Tua', url: 'assets/docs/pdf/booklet-kota-tua.pdf' },
+      { label: 'Kota Tua, Lebih Muda', url: 'assets/docs/pdf/kota-tua-lebih-muda.pdf' }
     ],
     gallery: [
       { src: 'assets/img/field-docs/sketchup-01.jpg', caption: 'Model 3D Gedung FKG UGM' },
@@ -101,84 +162,101 @@ const PORTFOLIO_ITEMS = [
     type: 'galeri',
     status: 'Galeri Foto',
     title: 'Dokumentasi Lapangan',
-    location: 'Yogyakarta & sekitarnya',
+    location: 'Kota Yogyakarta',
     year: '2020–2026',
     gallery: [
-      { src: 'assets/img/field-docs/survei-jalan-01.jpg', caption: 'Perekaman jejak GPX dan kondisi ruas jalan' },
+      { src: 'assets/img/field-docs/survei-jalan-01.jpg', caption: 'Survei 1' },
       { src: 'assets/img/field-docs/survei-lapangan.jpg', caption: 'Survei & pendataan wilayah' }
     ],
     thumb: 'assets/img/field-docs/survei-lapangan.jpg',
-    tags: ['Survei Lapangan', 'Geotag', 'Dokumentasi'],
+    tags: ['Survei Lapangan', 'Dokumentasi'],
     description:
-      'Menghimpun foto kegiatan survei lapangan, perekaman jejak GPX, dan pemeriksaan kondisi eksisting di berbagai lokasi.'
+      'Dokumentasi kegiatan survei lapangan.'
   },
   {
     id: 'peta-dan-sertifikat',
     type: 'galeri',
     status: 'Dokumen PDF',
     title: 'Dokumen Peta & Sertifikat',
-    location: 'Yogyakarta & Magelang',
+    location: 'Kota Yogyakarta',
     year: '2020–2026',
     docs: [
       { label: 'Peta Tematik / Layout PDF', url: 'assets/docs/maps-pdf/peta-tematik-contoh.pdf' },
       { label: 'Sertifikat Pengalaman & Pelatihan', url: 'assets/docs/certificates/sertifikat-contoh.pdf' }
     ],
     thumb: '',
-    tags: ['Peta PDF', 'Sertifikat', 'Dokumen'],
+    tags: ['Peta', 'Sertifikat', 'Dokumen'],
     description:
-      'Menyediakan layout peta tematik hasil pengolahan SIG serta sertifikat pengalaman kerja dan pelatihan teknis.'
+      'Menyediakan layout peta serta sertifikat pengalaman kerja dan pelatihan.'
   }
 ];
 
 const EXPERIENCES = [
   {
     id: 'exp-ugm',
-    role: 'Asisten Penelitian',
-    org: 'Teknik Geodesi UGM — Ir. Heri Sutanta, S.T., M.Sc., Ph.D.',
-    period: 'Apr 2026 – Sekarang',
-    context: 'Pemutakhiran data jaringan jalan dan pola pengangkutan sampah Kota Yogyakarta.',
+    role: 'Proyek Penelitian',
+    org: 'Departemen Teknik Geodesi, UGM — Supervisor: Ir. Heri Sutanta, S.T., M.Sc., Ph.D.',
+    period: 'April 2026 – Sekarang',
+    context: 'Basis data jaringan jalan dan sistem pengangkutan sampah per RW di Kota Yogyakarta.',
     bullets: [
-      'Memutakhirkan basis data jaringan jalan (±32,5 km²) secara mandiri lewat rekaman GPX, foto geotag, pencatatan atribut jalan, dan digitasi QGIS.',
-      'Memetakan lokasi depo sampah serta rute gerobak pengangkut tingkat RW ke dalam basis data spasial untuk analisis jaringan.'
+      'Merencanakan dan melaksanakan pemutakhiran seluruh jaringan jalan Kota Yogyakarta (±32,5 km²) secara mandiri, mulai dari survei lapangan (jejak GPS, koordinat, foto bergeotag) hingga pengolahan atribut jalan (nama, jenis jalan, aksesibilitas kendaraan).',
+      'Mendigitasi jaringan serta menyusun geometri dan atribut di QGIS menjadi dataset siap analisis spasial lanjutan, lalu menyajikannya melalui WebGIS interaktif.',
+      'Melakukan survei depo sampah dan rute penggerobak sampah per RW, kemudian mengolah dan memverifikasi data menjadi basis data spasial untuk analisis jaringan dan kajian rute.'
     ],
     gallery: [
-      { src: 'assets/img/field-docs/exp-ugm-01.jpg', caption: 'Survei GPX & dokumentasi jalan Kota Yogyakarta' },
-      { src: 'assets/img/field-docs/exp-ugm-02.jpg', caption: 'Pendataan depo & rute pengangkutan sampah' }
+      { src: 'assets/img/field-docs/exp-ugm-01.jpg', caption: 'Survei & dokumentasi jalan Kota Yogyakarta' },
+      { src: 'assets/img/field-docs/exp-ugm-02.jpg', caption: 'Survei & dokumentasi jalan Kota Yogyakarta' },
+      { src: 'assets/img/field-docs/exp-ugm-03.jpg', caption: 'Survei & dokumentasi jalan Kota Yogyakarta' },
+      { src: 'assets/img/field-docs/exp-ugm-04.jpg', caption: 'Survei & dokumentasi jalan Kota Yogyakarta' },
+      { src: 'assets/img/field-docs/exp-ugm-05.jpg', caption: 'Pendataan depo & rute pengangkutan sampah' },
+      { src: 'assets/img/field-docs/exp-ugm-06.jpg', caption: 'Pendataan depo & rute pengangkutan sampah' }
     ],
     documents: [
-      { label: 'Surat Keterangan / Dokumen Penelitian UGM', url: 'assets/docs/certificates/sertifikat-asisten-penelitian-ugm.pdf' }
+      { label: 'Dokumen Penelitian', url: 'assets/docs/certificates/sertifikat-asisten-penelitian-ugm.pdf' }
     ]
   },
   {
     id: 'exp-lpmk',
     role: 'Sekretaris',
     org: 'LPMK Kelurahan Muja Muju, Kota Yogyakarta',
-    period: 'Jan 2023 – Sekarang',
+    period: 'Januari 2023 – Sekarang',
     context: 'Koordinasi perencanaan pembangunan RW/RT dan WebGIS aset kelurahan.',
     bullets: [
-      'Menyelaraskan lebih dari 100 usulan Musrenbang dari 12 RW dan 55 RT dengan rencana pembangunan daerah serta berkoordinasi dengan OPD dan DPRD.',
-      'Membangun WebGIS inventarisasi lebih dari 500 aset dan infrastruktur kelurahan, lalu mempresentasikannya kepada DPRD dan Bappeda.'
+      'Mengintegrasikan usulan pembangunan dari 12 RW dan 55 RT dalam Musrenbang, menyelaraskan lebih dari 100 program dengan rencana pembangunan daerah, serta berkoordinasi dengan OPD, DPRD, dan sektor swasta.',
+      'Mengembangkan WebGIS kelurahan untuk menginventarisasi lebih dari 500 aset dan infrastruktur, lalu mempresentasikannya kepada DPRD dan Bappeda sebagai dasar perencanaan pembangunan berbasis spasial.'
     ],
     gallery: [
-      { src: 'assets/img/field-docs/exp-lpmk-01.jpg', caption: 'Kegiatan perencanaan & koordinasi wilayah Muja Muju' }
+      { src: 'assets/img/field-docs/exp-lpmk-01.jpg', caption: 'Presentasi WebGIS Kelurahan dalam agenda Musrenbang' },
+      { src: 'assets/img/field-docs/exp-lpmk-02.jpg', caption: 'Presentasi WebGIS Kelurahan dalam agenda Musrenbang' },
+      { src: 'assets/img/field-docs/exp-lpmk-03.jpg', caption: 'Presentasi WebGIS Kelurahan dalam agenda Musrenbang' },
+      { src: 'assets/img/field-docs/exp-lpmk-04.jpg', caption: 'Presentasi WebGIS Kelurahan dalam agenda Musrenbang' },
+      { src: 'assets/img/field-docs/exp-lpmk-05.jpg', caption: 'Bersama Walikota Yogyakarta dalam kegiatan pembangunan Kelurahan' }
     ],
     documents: [
-      { label: 'SK / Surat Keterangan LPMK Muja Muju', url: 'assets/docs/certificates/sk-lpmk-muja-muju.pdf' }
+      { label: 'SK LPMK Muja Muju', url: 'assets/docs/certificates/sk-lpmk-muja-muju.pdf' }
     ]
   },
   {
     id: 'exp-atrbpn',
     role: 'Kerja Praktik',
-    org: 'Kantor Pertanahan Kulon Progo, Kementerian ATR/BPN',
-    period: 'Des 2024 – Feb 2025',
+    org: 'Kantor Pertanahan Kabupaten Kulon Progo, Kementerian ATR/BPN',
+    period: 'Desember 2024 – Februari 2025',
     context: 'Pengukuran bidang tanah GNSS CORS, validasi PTSL, dan administrasi kadaster.',
     bullets: [
-      'Mengukur ulang dan memecah bidang tanah menggunakan GNSS CORS dengan ketelitian tingkat sentimeter.',
-      'Memvalidasi lebih dari 500 bidang tanah terindikasi tumpang tindih untuk PTSL, menyusun SU-el, dan mengonfigurasi AutoCAD Map 3D dengan GeoKKP.'
+      'Melakukan survei GNSS berbasis CORS (ketelitian tingkat sentimeter) untuk pengukuran ulang dan pemecahan bidang tanah.',
+      'Mendigitasi dan memvalidasi lebih dari 500 bidang tanah, termasuk penyelesaian tumpang tindih batas dengan peta dasar foto udara, untuk mendukung PTSL dan percepatan Kabupaten Lengkap.',
+      'Melakukan alih media dan validasi Buku Tanah serta Surat Ukur Elektronik (SU-el) melalui SITATA dan portal ATR/BPN, serta mengontrol kualitas topologi dan memutakhirkan data persil dengan AutoCAD Map 3D dan plugin GeoKKP.'
     ],
     gallery: [
-      { src: 'assets/img/field-docs/kp-01.jpg', caption: 'Pengukuran GNSS CORS di lapangan' },
-      { src: 'assets/img/field-docs/kp-02.jpg', caption: 'Pengolahan & validasi bidang tanah' }
+      { src: 'assets/img/field-docs/exp-kp-01.jpg', caption: 'Pengukuran HGB Pertamina Menggunakan GNSS CORS' },
+      { src: 'assets/img/field-docs/exp-kp-02.jpg', caption: 'Formulir Gambar Ukur' },
+      { src: 'assets/img/field-docs/exp-kp-03.jpg', caption: 'Sketsa Hasil Pengukuran HGB Pertamina' },
+      { src: 'assets/img/field-docs/exp-kp-04.jpg', caption: 'Pemecahan Bidang Tanah Menggunakan GNSS CORS' },
+      { src: 'assets/img/field-docs/exp-kp-05.jpg', caption: 'Pengukuran GNSS CORS di lapangan' },
+      { src: 'assets/img/field-docs/exp-kp-06.jpg', caption: 'Pengukuran GNSS CORS di lapangan' },
+      { src: 'assets/img/field-docs/exp-kp-07.jpg', caption: 'Penelusuran Batas Bidang Tanah' },
+      { src: 'assets/img/field-docs/exp-kp-08.jpg', caption: 'Pengisian Gambar Ukur dan Berita Acara' },
+      { src: 'assets/img/field-docs/exp-kp-09.jpg', caption: 'Foto bersama pegawai Kantah Kulon Progo' }
     ],
     documents: [
       { label: 'Sertifikat Kerja Praktik ATR/BPN', url: 'assets/docs/certificates/sertifikat-kp-atrbpn-kulon-progo.pdf' },
@@ -187,47 +265,52 @@ const EXPERIENCES = [
   },
   {
     id: 'exp-kkn',
-    role: 'Peserta KKN-PPM UGM',
-    org: 'Desa Macan Putih, Kecamatan Kabat, Kabupaten Banyuwangi',
-    period: 'Jun 2024 – Agu 2024',
-    context: 'Pemetaan situs sejarah dan analisis spasial aksesibilitas sekolah desa.',
+    role: 'Peserta',
+    org: 'KKN PPM UGM, Desa Macan Putih, Kabupaten Banyuwangi',
+    period: 'Juni – Agustus 2024',
+    context: 'Pemetaan kawasan bersejarah dan analisis spasial aksesibilitas sekolah desa.',
     bullets: [
-      'Memetakan lebih dari 15 situs bersejarah melalui survei lapangan dan interpretasi citra ke dalam basis data spasial desa.',
-      'Menganalisis aksesibilitas fasilitas pendidikan secara spasial untuk membantu penanganan angka putus sekolah.'
+      'Memimpin pemetaan kawasan bersejarah melalui survei lapangan dan dokumentasi dalam peta dan basis data spasial untuk mendukung pelestarian, wisata, dan edukasi, serta menyajikan hasil pemetaan dan analisis melalui WebGIS.',
+      'Menganalisis aksesibilitas fasilitas pendidikan untuk mendukung penanganan angka putus sekolah.'
     ],
     gallery: [
-      { src: 'assets/img/field-docs/exp-kkn-01.jpg', caption: 'Survei & pemetaan situs sejarah Desa Macan Putih' }
+      { src: 'assets/img/field-docs/exp-kkn-01.jpg', caption: 'Survei & pemetaan situs sejarah Desa Macan Putih' },
+      { src: 'assets/img/field-docs/exp-kkn-02.jpg', caption: 'Survei & pemetaan situs sejarah Desa Macan Putih' },
+      { src: 'assets/img/field-docs/exp-kkn-03.jpg', caption: 'Bersama tokoh masyarakat pengelola sejarah Bapak Irwan Hidayatnanta' },
+      { src: 'assets/img/field-docs/exp-kkn-04.jpg', caption: 'Penyerahan Hasil Program Kerja ke Pemerintah Desa Macan Putih' }
     ],
     documents: [
-      { label: 'Sertifikat KKN-PPM UGM', url: 'assets/docs/certificates/sertifikat-kkn-macan-putih.pdf' }
+      { label: 'Laporan Akhir KKN-PPM UGM', url: 'assets/docs/pdf/laporan-akhir-kkn.pdf' }
     ]
   },
   {
     id: 'exp-bps',
-    role: 'Petugas Lapangan & Pengolahan Data',
-    org: 'Badan Pusat Statistik (BPS) Kota Yogyakarta',
-    period: 'Mar 2022 – Feb 2023',
+    role: 'Petugas Lapangan dan Pengolahan Data',
+    org: 'BPS Kota Yogyakarta (kontrak periodik)',
+    period: 'Maret 2022 – Februari 2023',
     context: 'Pemutakhiran batas Wilkerstat serta verifikasi data Regsosek dan Sensus Penduduk.',
     bullets: [
-      'Memvalidasi dan memperbarui peta Wilayah Kerja Statistik (Wilkerstat) melalui pemeriksaan lapangan berbasis SIG.',
-      'Memverifikasi lebih dari 2.000 data sosial ekonomi rumah tangga Regsosek dan melakukan wawancara Sensus Penduduk.'
+      'Memutakhirkan dan memvalidasi data spasial Wilayah Kerja Statistik (Wilkerstat) melalui pemeriksaan lapangan berbasis SIG.',
+      'Mengolah dan memverifikasi lebih dari 2.000 data sosial ekonomi rumah tangga (Regsosek) dan mengumpulkan data demografi melalui wawancara terstruktur pada Sensus Penduduk.'
     ],
     gallery: [
-      { src: 'assets/img/field-docs/exp-bps-01.jpg', caption: 'Pemeriksaan Wilkerstat & pendataan lapangan' }
+      { src: 'assets/img/field-docs/exp-bps-01.jpg', caption: 'Contoh Peta Wilkerstat' },
+      { src: 'assets/img/field-docs/exp-bps-02.jpg', caption: 'Pendataan lapangan' },
+      { src: 'assets/img/field-docs/exp-bps-03.jpg', caption: 'Pendataan lapangan' },
+      { src: 'assets/img/field-docs/exp-bps-04.jpg', caption: 'Pengolahan data Regsosek' }
     ],
     documents: [
-      { label: 'Surat Keterangan / Sertifikat BPS Kota Yogyakarta', url: 'assets/docs/certificates/sertifikat-bps-kota-yogyakarta.pdf' }
+      { label: 'Surat Tugas', url: 'assets/docs/certificates/sertifikat-bps-kota-yogyakarta.pdf' }
     ]
   },
   {
     id: 'exp-umbulharjo',
     role: 'Surveyor',
     org: 'Pemerintah Kota Yogyakarta, Kemantren Umbulharjo',
-    period: 'Agu 2021 – Sep 2021',
-    context: 'Inventarisasi titik sarana prasarana dan peta tematik kemantren.',
+    period: 'Agustus – September 2021',
+    context: 'Inventarisasi titik infrastruktur beserta koordinat, basis data, dan visualisasinya.',
     bullets: [
-      'Mendata koordinat dan kondisi lebih dari 200 titik infrastruktur (jalan, drainase, PJU, dan fasilitas umum).',
-      'Menyusun peta tematik sebaran infrastruktur menggunakan ArcGIS dan QGIS.'
+      'Menginventarisasi lebih dari 200 titik infrastruktur (jalan, drainase, penerangan jalan umum, fasilitas umum) beserta koordinatnya, lalu mengolah basis data dan visualisasinya.'
     ],
     gallery: [
       { src: 'assets/img/field-docs/exp-umbulharjo-01.jpg', caption: 'Inventarisasi titik infrastruktur Kemantren Umbulharjo' }
@@ -237,27 +320,31 @@ const EXPERIENCES = [
     ]
   },
   {
-    id: 'exp-bpkad',
-    role: 'GIS Officer',
-    org: 'Badan Pengelola Keuangan dan Aset Daerah (BPKAD) Kota Magelang',
-    period: 'Agu 2020 – Mei 2021',
-    context: 'Basis data spasial aset tanah daerah untuk audit dan perencanaan.',
+    id: 'exp-konsultan',
+    role: 'Operator SIG',
+    org: 'Konsultan, Kota Yogyakarta (paruh waktu)',
+    period: 'Agustus 2020 – Mei 2021',
+    context: 'Proyek: Inventarisasi Tanah Milik Pemerintah Daerah Kota Magelang (BPKAD Kota Magelang); Penyusunan Sistem Informasi Pertanahan Kabupaten Wonogiri (Dinas Perumahan Rakyat, Kawasan Permukiman dan Pertanahan Kabupaten Wonogiri).',
     bullets: [
-      'Memutakhirkan peta bidang tanah untuk lebih dari 1.200 aset daerah menggunakan AutoCAD Map 3D, ArcGIS, dan QGIS.',
-      'Membangun basis data spasial aset tanah serta menyusun peta agregat dan laporan teknis pendukung audit aset.'
+      'Mengolah poligon bidang aset hasil survei lapangan menjadi data spasial untuk pemetaan aset tanah dan infrastruktur daerah.',
+      'Menyusun basis data atribut di ArcGIS melalui verifikasi dan input data tabel dari instansi klien.',
+      'Menyusun peta aset per wilayah administrasi, peta rekapitulasi, layout per bidang di AutoCAD, dan laporan teknis inventarisasi.'
     ],
     gallery: [
-      { src: 'assets/img/field-docs/exp-bpkad-01.jpg', caption: 'Pengelolaan & pemutakhiran data aset BPKAD Kota Magelang' }
+      { src: 'assets/img/field-docs/exp-kon-01.jpg', caption: 'Peta Wilayah Tanah Aset Giriwoyo, Wonogiri' },
+      { src: 'assets/img/field-docs/exp-kon-02.jpg', caption: 'Peta Inventarisasi Tanah Kec. Magelang Tengah' },
+      { src: 'assets/img/field-docs/exp-kon-03.jpg', caption: 'Peta Inventarisasi Tanah Kel. Rejowinangun Utara' },
+      { src: 'assets/img/field-docs/exp-kon-04.jpg', caption: 'Peta Bidang Tanah HP 40' }
     ],
     documents: [
-      { label: 'Surat Keterangan Pengalaman GIS Officer BPKAD', url: 'assets/docs/certificates/surat-keterangan-bpkad-magelang.pdf' }
+      { label: 'Draft Tabel Inventaris Aset', url: 'assets/docs/pdf/tabel-inventaris-magelang.pdf' }
     ]
   }
 ];
 
 const SKILLS = [
-  { label: 'Sistem Informasi Geografis', items: 'ArcGIS, QGIS, AutoCAD Map 3D, Global Mapper' },
-  { label: 'Survei dan Pemetaan', items: 'Total Station, Survei GNSS, Surpac, Agisoft, Google Earth Engine' },
+  { label: 'Sistem Informasi Geografis (SIG)', items: 'ArcGIS, QGIS, AutoCAD Map 3D, Global Mapper' },
+  { label: 'Survei dan Pemetaan', items: 'Total Station, Survei GNSS, Surpac, Agisoft Metashape, Google Earth Engine' },
   { label: 'Pemrograman dan Basis Data', items: 'Python, SQL, HTML, CSS, JavaScript, Bootstrap' },
   { label: 'Pengolahan Data dan Visualisasi', items: 'Microsoft Excel, Word, PowerPoint' }
 ];
@@ -265,6 +352,8 @@ const SKILLS = [
 const INITIAL_EXP_COUNT = 4;
 let activeFilter = 'all';
 let showAllExperiences = false;
+let activeGalleryList = [];
+let activeGalleryIndex = 0;
 
 function renderPortfolio() {
   const grid = document.getElementById('portfolio-grid');
@@ -272,42 +361,52 @@ function renderPortfolio() {
     ? PORTFOLIO_ITEMS
     : PORTFOLIO_ITEMS.filter(item => item.type === activeFilter);
 
-  grid.innerHTML = items.map(item => `
-    <article class="bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col justify-between transition-colors hover:border-neutral-300">
-      <div>
-        <div class="h-32 bg-neutral-100 relative overflow-hidden border-b border-neutral-200">
-          ${item.thumb ? `
-            <img src="${item.thumb}" alt="${item.title}"
-                 onerror="this.style.display='none';"
-                 class="w-full h-full object-cover" />
-          ` : ''}
-          <div class="absolute inset-0 bg-gradient-to-t from-neutral-900/70 via-neutral-900/20 to-transparent p-3.5 flex items-end justify-between text-white text-xs">
-            <span>${item.location}</span>
-            <span class="text-neutral-200">${item.year}</span>
+  grid.innerHTML = items.map(item => {
+    const hasAction = Boolean(item.url || item.pdfUrl || (item.docs && item.docs.length) || (item.gallery && item.gallery.length));
+    const cardClickAttr = hasAction
+      ? `onclick="openPreviewModal('${item.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPreviewModal('${item.id}');}"`
+      : '';
+
+    return `
+      <article ${cardClickAttr} class="bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col justify-between transition-colors hover:border-neutral-300 ${hasAction ? 'cursor-pointer' : ''}">
+        <div>
+          <div class="h-32 bg-neutral-100 relative overflow-hidden border-b border-neutral-200">
+            ${item.thumb ? `
+              <img src="${item.thumb}" alt="${item.title}"
+                   onerror="this.style.display='none';"
+                   class="w-full h-full object-cover" />
+            ` : ''}
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-900/70 via-neutral-900/20 to-transparent p-3.5 flex items-end justify-between text-white text-xs">
+              <span>${item.location}</span>
+              <span class="text-neutral-200">${item.year}</span>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-2">
+            <div class="text-xs font-medium text-neutral-500">${item.status}</div>
+            <h3 class="font-semibold text-neutral-900 text-sm leading-snug">${item.title}</h3>
+            <p class="text-sm text-neutral-600 leading-relaxed">${item.description}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${item.tags.map(t => `<span class="px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 text-xs">${t}</span>`).join('')}
+            </div>
           </div>
         </div>
 
-        <div class="p-4 space-y-2">
-          <div class="text-xs font-medium text-neutral-500">${item.status}</div>
-          <h3 class="font-semibold text-neutral-900 text-sm leading-snug">${item.title}</h3>
-          <p class="text-sm text-neutral-600 leading-relaxed">${item.description}</p>
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            ${item.tags.map(t => `<span class="px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 text-xs">${t}</span>`).join('')}
-          </div>
+        <div class="px-4 py-3 bg-[#fafafa] border-t border-neutral-200/80 flex items-center justify-between gap-2">
+          ${item.repoUrl
+            ? `<a href="${item.repoUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-xs sm:text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors">Repositori</a>`
+            : `<span class="text-xs text-neutral-500">${item.location}</span>`
+          }
+          ${hasAction
+            ? `<span class="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-xs sm:text-sm font-medium shrink-0">
+                 ${item.type === 'webgis' ? 'Buka Peta' : 'Pratinjau'}
+               </span>`
+            : `<span class="px-3 py-1.5 rounded-lg bg-neutral-200 text-neutral-600 text-xs font-medium shrink-0">Segera Hadir</span>`
+          }
         </div>
-      </div>
-
-      <div class="px-4 py-3 bg-[#fafafa] border-t border-neutral-200/80 flex items-center justify-between gap-2">
-        ${item.repoUrl
-          ? `<a href="${item.repoUrl}" target="_blank" rel="noopener" class="text-xs sm:text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors">Repositori</a>`
-          : `<span class="text-xs text-neutral-500">${item.location}</span>`
-        }
-        <button onclick="openPreviewModal('${item.id}')" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium transition-colors shrink-0">
-          ${item.type === 'webgis' ? 'Buka Peta' : 'Pratinjau'}
-        </button>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
 }
 
 function filterPortfolio(filter) {
@@ -331,7 +430,7 @@ async function initCareerMap() {
   careerMap = L.map('career-map', {
     center: [-7.7956, 110.3695],
     zoom: 8,
-    scrollWheelZoom: false
+    scrollWheelZoom: true
   });
 
   const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -443,7 +542,7 @@ function renderExperienceAndSkills() {
   }
 
   cvExpContainer.innerHTML =
-    `<h2 class="font-bold uppercase tracking-wide text-xs text-neutral-900 border-b border-neutral-200 pb-1.5">Pengalaman Profesional</h2>` +
+    `<h2 class="font-bold uppercase tracking-wide text-xs text-neutral-900 border-b border-neutral-200 pb-1.5">Pengalaman</h2>` +
     EXPERIENCES.map(exp => buildExperienceCardHTML(exp, false)).join('');
 
   const skillsHTML = SKILLS.map(s => `
@@ -462,16 +561,102 @@ function renderExperienceAndSkills() {
   }
 }
 
+function registerGallery(gallery) {
+  activeGalleryList = Array.isArray(gallery) ? gallery : [];
+  return activeGalleryList.length > 0;
+}
+
+function openLightbox(index) {
+  if (!activeGalleryList.length) return;
+  activeGalleryIndex = (index + activeGalleryList.length) % activeGalleryList.length;
+  const current = activeGalleryList[activeGalleryIndex];
+
+  let lightbox = document.getElementById('image-lightbox');
+  if (!lightbox) {
+    lightbox = document.createElement('div');
+    lightbox.id = 'image-lightbox';
+    lightbox.className = 'fixed inset-0 z-[60] flex items-center justify-center bg-neutral-950/85 backdrop-blur-[2px] p-3 sm:p-6';
+    lightbox.onclick = (e) => {
+      if (e.target === lightbox) closeLightbox();
+    };
+    document.body.appendChild(lightbox);
+  }
+
+  const hasMultiple = activeGalleryList.length > 1;
+  lightbox.innerHTML = `
+    <div class="bg-white rounded-xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-neutral-200">
+      <div class="px-4 py-3 border-b border-neutral-200 flex items-center justify-between gap-3 bg-white">
+        <div class="text-xs sm:text-sm font-medium text-neutral-800 truncate">
+          ${current.caption || 'Pratinjau Gambar'}
+          <span class="text-neutral-400 ml-1.5">(${activeGalleryIndex + 1}/${activeGalleryList.length})</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="${current.src}" target="_blank" rel="noopener"
+             class="px-2.5 py-1.5 rounded-lg border border-neutral-200 hover:border-neutral-300 text-xs font-medium text-neutral-700">
+            Tab Baru
+          </a>
+          <button type="button" onclick="closeLightbox()"
+                  class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900" aria-label="Tutup pratinjau gambar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative flex-1 bg-neutral-950 flex items-center justify-center overflow-auto p-3 sm:p-5 min-h-[260px]">
+        <img src="${current.src}" alt="${current.caption || 'Pratinjau gambar'}"
+             class="max-h-[72vh] max-w-full w-auto h-auto object-contain rounded" />
+        ${hasMultiple ? `
+          <button type="button" onclick="openLightbox(${activeGalleryIndex - 1})"
+                  aria-label="Gambar sebelumnya"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-neutral-900 flex items-center justify-center shadow">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button type="button" onclick="openLightbox(${activeGalleryIndex + 1})"
+                  aria-label="Gambar berikutnya"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-neutral-900 flex items-center justify-center shadow">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        ` : ''}
+      </div>
+    </div>
+  `;
+
+  lightbox.classList.remove('hidden');
+  lightbox.classList.add('flex');
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('image-lightbox');
+  if (lightbox) {
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    lightbox.innerHTML = '';
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  const lightbox = document.getElementById('image-lightbox');
+  const isOpen = lightbox && !lightbox.classList.contains('hidden');
+  if (!isOpen) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') openLightbox(activeGalleryIndex - 1);
+  if (e.key === 'ArrowRight') openLightbox(activeGalleryIndex + 1);
+});
+
 function renderGalleryBlock(gallery) {
-  if (!Array.isArray(gallery) || gallery.length === 0) return '';
+  if (!registerGallery(gallery)) return '';
   return `
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      ${gallery.map(img => `
-        <figure class="bg-white rounded-lg border border-neutral-200 overflow-hidden">
-          <img src="${img.src}" alt="${img.caption || 'Dokumentasi'}"
-               onerror="this.parentElement.innerHTML='<div class=\\'p-6 text-center text-xs text-neutral-500\\'>Gambar belum tersedia</div>';"
-               class="w-full h-48 object-cover bg-neutral-100" />
-          ${img.caption ? `<figcaption class="px-3 py-2 text-xs text-neutral-600 border-t border-neutral-100">${img.caption}</figcaption>` : ''}
+      ${gallery.map((img, idx) => `
+        <figure onclick="openLightbox(${idx})" role="button" tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${idx});}"
+                class="group bg-white rounded-lg border border-neutral-200 hover:border-neutral-400 overflow-hidden cursor-pointer transition-colors">
+          <div class="relative overflow-hidden bg-neutral-100">
+            <img src="${img.src}" alt="${img.caption || 'Dokumentasi'}"
+                 onerror="this.parentElement.innerHTML='<div class=\\'p-6 text-center text-xs text-neutral-500\\'>Gambar belum tersedia</div>';"
+                 class="w-full h-48 object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
+          </div>
+          ${img.caption ? `<figcaption class="px-3 py-2 text-xs text-neutral-600 border-t border-neutral-100 flex items-center justify-between gap-2"><span>${img.caption}</span><span class="text-neutral-400 shrink-0">Lihat utuh</span></figcaption>` : ''}
         </figure>
       `).join('')}
     </div>
@@ -509,9 +694,9 @@ function openExperienceMedia(expId, mode) {
   document.getElementById('preview-badge').textContent = isDocs ? 'Dokumen & Sertifikat' : 'Galeri Pengalaman';
   document.getElementById('preview-title').textContent = `${exp.role} — ${exp.org}`;
 
-  const firstDocUrl = exp.documents && exp.documents[0]?.url;
-  const firstImgUrl = exp.gallery && exp.gallery[0]?.src;
-  extLink.href = (isDocs ? firstDocUrl : firstImgUrl) || firstDocUrl || firstImgUrl || '#';
+  // Tombol Buka Penuh disembunyikan karena galeri/dokumen memiliki beberapa item atau pratinjau langsung
+  extLink.classList.add('hidden');
+  extLink.removeAttribute('href');
 
   const infoBox = `
     <div class="text-sm text-neutral-700 bg-white p-3.5 rounded-lg border border-neutral-200 leading-relaxed">
@@ -536,15 +721,33 @@ function openPreviewModal(id) {
   document.getElementById('preview-badge').textContent = item.status;
   document.getElementById('preview-title').textContent = item.title;
 
-  const primaryUrl = item.url || item.pdfUrl || (item.docs && item.docs[0]?.url) || (item.gallery && item.gallery[0]?.src) || '#';
-  extLink.href = primaryUrl;
+  // Tombol Buka Penuh hanya relevan untuk kategori WebGIS yang memiliki tautan peta penuh
+  if (item.type === 'webgis' && item.url) {
+    extLink.href = item.url;
+    extLink.classList.remove('hidden');
+  } else {
+    extLink.classList.add('hidden');
+    extLink.removeAttribute('href');
+  }
 
   const body = document.getElementById('preview-body');
-  const descBox = `<p class="text-sm text-neutral-700 bg-white p-3.5 rounded-lg border border-neutral-200 leading-relaxed">${item.description}</p>`;
+  const descBox = `
+    <div class="text-sm text-neutral-700 bg-white p-3.5 rounded-lg border border-neutral-200 leading-relaxed space-y-2">
+      <p>${item.description}</p>
+      ${Array.isArray(item.detailBullets) && item.detailBullets.length > 0 ? `
+        <ul class="list-disc pl-4 space-y-1 text-neutral-600 pt-1">
+          ${item.detailBullets.map(b => `<li>${b}</li>`).join('')}
+        </ul>
+      ` : ''}
+    </div>
+  `;
 
   if (item.type === 'webgis') {
     body.innerHTML = `
-      <iframe src="${item.url}" class="w-full h-[440px] rounded-lg border border-neutral-200 bg-white" title="${item.title}"></iframe>
+      ${item.url
+        ? `<iframe src="${item.url}" class="w-full h-[440px] rounded-lg border border-neutral-200 bg-white" title="${item.title}"></iframe>`
+        : `<div class="p-6 rounded-lg border border-neutral-200 bg-white text-center text-sm text-neutral-600">Tautan WebGIS masih dalam tahap pengembangan.</div>`
+      }
       ${descBox}
     `;
   } else if (item.type === 'laporan') {
@@ -574,6 +777,7 @@ function openPreviewModal(id) {
 }
 
 function closePreviewModal() {
+  closeLightbox();
   const modal = document.getElementById('preview-modal');
   modal.classList.add('hidden');
   modal.classList.remove('flex');
@@ -600,7 +804,103 @@ function copyContact(text, label) {
   setTimeout(() => toast.remove(), 2200);
 }
 
+const PROFILE_PHOTOS = [
+  { src: 'assets/img/profile/profile-01.JPG', alt: 'Foto profil Kevin Duta Mulia 1' },
+  { src: 'assets/img/profile/profile-02.JPG', alt: 'Foto profil Kevin Duta Mulia 2' },
+  { src: 'assets/img/profile/profile-03.jpg', alt: 'Foto profil Kevin Duta Mulia 3' }
+];
+
+const PROFILE_SLIDE_INTERVAL_MS = 4000;
+let activeProfileIndex = 0;
+let profileSlideTimer = null;
+
+function renderProfileSlider() {
+  const imgEl = document.getElementById('profile-slider-img');
+  const fallbackEl = document.getElementById('profile-slider-fallback');
+  const dotsEl = document.getElementById('profile-slider-dots');
+  if (!imgEl || !PROFILE_PHOTOS.length) return;
+
+  const current = PROFILE_PHOTOS[activeProfileIndex];
+  if (fallbackEl) fallbackEl.style.display = 'none';
+  imgEl.style.display = 'block';
+  imgEl.alt = current.alt || 'Foto profil Kevin Duta Mulia';
+  imgEl.src = current.src;
+
+  if (dotsEl) {
+    dotsEl.innerHTML = PROFILE_PHOTOS.map((_, idx) => {
+      const isActive = idx === activeProfileIndex;
+      return `
+        <button type="button" onclick="goToProfilePhoto(${idx})"
+                aria-label="Pilih foto profil ${idx + 1}"
+                class="h-2 rounded-full transition-all ${isActive ? 'w-5 bg-neutral-900' : 'w-2 bg-neutral-300 hover:bg-neutral-400'}">
+        </button>
+      `;
+    }).join('');
+  }
+}
+
+function handleProfileImgError(imgEl) {
+  imgEl.style.display = 'none';
+  const fallbackEl = document.getElementById('profile-slider-fallback');
+  if (fallbackEl) fallbackEl.style.display = 'flex';
+}
+
+function startProfileAutoSlide() {
+  stopProfileAutoSlide();
+  if (PROFILE_PHOTOS.length <= 1) return;
+  profileSlideTimer = setInterval(() => {
+    activeProfileIndex = (activeProfileIndex + 1) % PROFILE_PHOTOS.length;
+    renderProfileSlider();
+  }, PROFILE_SLIDE_INTERVAL_MS);
+}
+
+function stopProfileAutoSlide() {
+  if (profileSlideTimer) {
+    clearInterval(profileSlideTimer);
+    profileSlideTimer = null;
+  }
+}
+
+function prevProfilePhoto() {
+  activeProfileIndex = (activeProfileIndex - 1 + PROFILE_PHOTOS.length) % PROFILE_PHOTOS.length;
+  renderProfileSlider();
+  startProfileAutoSlide();
+}
+
+function nextProfilePhoto() {
+  activeProfileIndex = (activeProfileIndex + 1) % PROFILE_PHOTOS.length;
+  renderProfileSlider();
+  startProfileAutoSlide();
+}
+
+function goToProfilePhoto(idx) {
+  activeProfileIndex = idx;
+  renderProfileSlider();
+  startProfileAutoSlide();
+}
+
+function initProfileSlider() {
+  renderProfileSlider();
+  startProfileAutoSlide();
+
+  const imgEl = document.getElementById('profile-slider-img');
+  const sliderContainer = imgEl ? imgEl.parentElement : null;
+  if (sliderContainer) {
+    sliderContainer.addEventListener('mouseenter', stopProfileAutoSlide);
+    sliderContainer.addEventListener('mouseleave', startProfileAutoSlide);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopProfileAutoSlide();
+    } else {
+      startProfileAutoSlide();
+    }
+  });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  initProfileSlider();
   renderPortfolio();
   renderExperienceAndSkills();
   initCareerMap();

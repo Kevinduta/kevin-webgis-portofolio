@@ -1,65 +1,65 @@
 [
   {
-    "title": "Teknik Geodesi UGM & Wilayah Kota Yogyakarta",
+    "title": "Teknik Geodesi UGM & Kota Yogyakarta",
     "category": "Penelitian",
-    "role": "Asisten Penelitian — Pemetaan Jaringan Jalan & Persampahan",
+    "role": "Proyek Penelitian — Basis Data Jalan & Pengangkutan Sampah",
     "period": "Apr 2026 – Sekarang",
-    "notes": "Pemutakhiran jaringan jalan (±32,5 km²) dan pendataan depo sampah tingkat RW.",
-    "lat": -7.7652,
-    "lng": 110.3725
+    "notes": "Pemutakhiran seluruh jaringan jalan Kota Yogyakarta (±32,5 km²) dan pemetaan depo serta rute penggerobak sampah per RW.",
+    "lat": -7.76399,
+    "lng": 110.3728
   },
   {
     "title": "Kelurahan Muja Muju, Kota Yogyakarta",
-    "category": "Pengabdian & WebGIS",
+    "category": "Pengabdian",
     "role": "Sekretaris LPMK",
     "period": "Jan 2023 – Sekarang",
-    "notes": "Integrasi >100 program Musrenbang dan WebGIS >500 aset wilayah.",
-    "lat": -7.7985,
-    "lng": 110.3932
+    "notes": "Integrasi usulan 12 RW dan 55 RT (>100 program Musrenbang) serta WebGIS inventarisasi >500 aset dan infrastruktur.",
+    "lat": -7.79645,
+    "lng": 110.3946
   },
   {
     "title": "Kantor Pertanahan Kabupaten Kulon Progo",
     "category": "Kerja Praktik",
     "role": "Kementerian ATR/BPN",
     "period": "Des 2024 – Feb 2025",
-    "notes": "Survei GNSS CORS dan validasi >500 bidang tanah PTSL.",
-    "lat": -7.8586,
-    "lng": 110.1585
+    "notes": "Survei GNSS CORS, validasi >500 bidang PTSL, alih media/validasi Buku Tanah & SU-el, serta kontrol topologi AutoCAD Map 3D & GeoKKP.",
+    "lat": -7.84659,
+    "lng": 110.16815
   },
   {
     "title": "Desa Macan Putih, Kab. Banyuwangi",
     "category": "KKN-PPM UGM",
-    "role": "Pemetaan Situs Sejarah & Aksesibilitas Pendidikan",
+    "role": "Pemetaan Kawasan Bersejarah & Aksesibilitas Pendidikan",
     "period": "Jun 2024 – Agu 2024",
-    "notes": "Pemetaan >15 situs sejarah dan analisis aksesibilitas sekolah.",
-    "lat": -8.2889,
-    "lng": 114.2814
+    "notes": "Pemetaan kawasan bersejarah berbasis WebGIS dan analisis spasial aksesibilitas fasilitas pendidikan.",
+    "lat": -8.26648,
+    "lng": 114.2908
   },
   {
     "title": "BPS Kota Yogyakarta",
     "category": "Pekerjaan",
     "role": "Petugas Lapangan & Pengolahan Data",
     "period": "Mar 2022 – Feb 2023",
-    "notes": "Pemutakhiran Wilkerstat dan verifikasi >2.000 data Regsosek.",
-    "lat": -7.8014,
-    "lng": 110.3647
+    "notes": "Pemutakhiran batas Wilkerstat berbasis SIG, verifikasi >2.000 data Regsosek, dan wawancara Sensus Penduduk.",
+    "lat": -7.80944,
+    "lng": 110.36982
   },
   {
     "title": "Kemantren Umbulharjo, Kota Yogyakarta",
     "category": "Pekerjaan",
     "role": "Surveyor Infrastruktur",
     "period": "Agu 2021 – Sep 2021",
-    "notes": "Inventarisasi >200 titik infrastruktur dan peta tematik.",
-    "lat": -7.8166,
-    "lng": 110.3879
+    "notes": "Inventarisasi >200 titik infrastruktur beserta koordinat, basis data, dan visualisasi spasial.",
+    "lat": -7.80979,
+    "lng": 110.38774
   },
   {
-    "title": "BPKAD Kota Magelang",
-    "category": "Pekerjaan",
-    "role": "GIS Officer",
-    "period": "Agt 2020 – Mei 2021",
-    "notes": "Pemutakhiran basis data spasial >1.200 bidang aset tanah daerah.",
-    "lat": -7.4797,
-    "lng": 110.2177
+    "title": "Konsultan, Kota Yogyakarta",
+    "category": "Paruh Waktu",
+    "role": "Operator SIG",
+    "period": "Agu 2020 – Mei 2021",
+    "notes": "Proyek aset daerah BPAD Kota Magelang dan Sistem Informasi Pertanahan Kab. Wonogiri (basis data ArcGIS & layout AutoCAD).",
+    "lat": -7.81586,
+    "lng": 110.3702
   }
 ]
