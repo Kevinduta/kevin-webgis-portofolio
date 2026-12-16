@@ -59,7 +59,6 @@ const PORTFOLIO_ITEMS = [
     year: '2026',
     url: 'https://kevinduta.github.io/webgis-muja-muju/',
     repoUrl: 'https://github.com/Kevinduta/webgis-muja-muju',
-    url: 'projects/webgis-muja-muju/index.html',
     repoUrl: '',
     thumb: 'assets/img/thumbs/webgis-muja-muju.jpg',
     tags: ['QGIS', 'GeoJSON', 'Leaflet', 'Aset & Infrastruktur'],
