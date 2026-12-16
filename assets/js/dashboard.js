@@ -9,7 +9,7 @@ const PORTFOLIO_ITEMS = [
     url: 'https://kevinduta.github.io/webgis-jalan-jogja/',
     repoUrl: 'https://github.com/Kevinduta/webgis-jalan-jogja',
     thumb: 'assets/img/thumbs/webgis-jalan-jogja.jpg',
-    tags: ['QGIS', 'GeoJSON', 'Leaflet'],
+    tags: ['QGIS', 'GeoJSON', 'Leaflet', 'Aset & Infrastruktur'],
     description:
       'Menyajikan ruas jalan Kota Yogyakarta beserta atribut teknis hasil pemutakhiran (±32,5 km²) untuk penelusuran kondisi jalan dan perencanaan wilayah.'
   },
@@ -23,9 +23,32 @@ const PORTFOLIO_ITEMS = [
     url: 'https://kevinduta.github.io/webgis-macan-putih/',
     repoUrl: 'https://github.com/Kevinduta/Webgis_macanputih',
     thumb: 'assets/img/thumbs/webgis-macan-putih.jpg',
-    tags: ['GeoJSON', 'StoryMap', 'KKN-PPM'],
+    tags: ['QGIS', 'GeoJSON', 'Leaflet', 'StoryMap', 'KKN-PPM'],
     description:
       'Memetakan sebaran situs sejarah, peta tata ruang, dan dokumentasi lapangan untuk mendukung pelestarian budaya, edukasi, dan wisata desa.'
+  },
+  {
+    id: 'portofolio-sketchup',
+    type: 'galeri',
+    status: 'PDF & Dokumentasi',
+    title: 'Pemodelan 3D SketchUp',
+    location: 'Kota Yogyakarta',
+    year: '2019–2026',
+    docs: [
+      { label: 'Booklet Kota Tua', url: 'assets/docs/pdf/booklet-kota-tua.pdf' },
+      { label: 'Kota Tua, Lebih Muda', url: 'assets/docs/pdf/kota-tua-lebih-muda.pdf' }
+    ],
+    gallery: [
+      { src: 'assets/img/field-docs/sketchup-01.jpg', caption: 'Model 3D Gedung FKG UGM' },
+      { src: 'assets/img/field-docs/sketchup-02.jpg', caption: 'Model 3D Rumah 1' },
+      { src: 'assets/img/field-docs/sketchup-03.jpg', caption: 'Model 3D Rumah 2' },
+      { src: 'assets/img/field-docs/sketchup-04.jpg', caption: 'Model 3D Rumah 3' },
+      { src: 'assets/img/field-docs/sketchup-05.jpg', caption: 'Model 3D Event Kelurahan' }
+    ],
+    thumb: 'assets/img/thumbs/sketchup.jpg',
+    tags: ['SketchUp', '3D Modeling'],
+    description:
+      'Membangun model 3D bangunan dan objek spasial menggunakan SketchUp untuk memperjelas bentuk fisik dan tata letak ruang.'
   },
   {
     id: 'webgis-muja-muju',
@@ -34,26 +57,14 @@ const PORTFOLIO_ITEMS = [
     title: 'WebGIS Kelurahan Muja Muju',
     location: 'Kota Yogyakarta',
     year: '2026',
+    url: 'https://kevinduta.github.io/webgis-muja-muju/',
+    repoUrl: 'https://github.com/Kevinduta/webgis-muja-muju',
     url: 'projects/webgis-muja-muju/index.html',
     repoUrl: '',
     thumb: 'assets/img/thumbs/webgis-muja-muju.jpg',
-    tags: ['Aset & Infrastruktur', 'Kelurahan'],
+    tags: ['QGIS', 'GeoJSON', 'Leaflet', 'Aset & Infrastruktur'],
     description:
       'Membangun peta inventarisasi lebih dari 500 aset dan infrastruktur kelurahan sebagai acuan prioritas pembangunan wilayah.'
-  },
-  {
-    id: 'webgis-indonesia-radar-coverage',
-    type: 'webgis',
-    status: 'Dalam Pengembangan',
-    title: 'WebGIS Indonesia Radar Coverage',
-    location: 'Indonesia',
-    year: '2026',
-    url: '',
-    repoUrl: '',
-    thumb: '',
-    tags: ['WebGIS', 'Radar Coverage'],
-    description:
-      'Visualisasi spasial cakupan radar di Indonesia yang sedang dalam tahap pengembangan.'
   },
   {
     id: 'skripsi-vrp',
@@ -135,27 +146,18 @@ const PORTFOLIO_ITEMS = [
     ]
   },
   {
-    id: 'portofolio-sketchup',
-    type: 'galeri',
-    status: 'PDF & Dokumentasi',
-    title: 'Pemodelan 3D SketchUp',
-    location: 'Kota Yogyakarta',
-    year: '2019–2026',
-    docs: [
-      { label: 'Booklet Kota Tua', url: 'assets/docs/pdf/booklet-kota-tua.pdf' },
-      { label: 'Kota Tua, Lebih Muda', url: 'assets/docs/pdf/kota-tua-lebih-muda.pdf' }
-    ],
-    gallery: [
-      { src: 'assets/img/field-docs/sketchup-01.jpg', caption: 'Model 3D Gedung FKG UGM' },
-      { src: 'assets/img/field-docs/sketchup-02.jpg', caption: 'Model 3D Rumah 1' },
-      { src: 'assets/img/field-docs/sketchup-03.jpg', caption: 'Model 3D Rumah 2' },
-      { src: 'assets/img/field-docs/sketchup-04.jpg', caption: 'Model 3D Rumah 3' },
-      { src: 'assets/img/field-docs/sketchup-05.jpg', caption: 'Model 3D Event Kelurahan' }
-    ],
-    thumb: 'assets/img/thumbs/sketchup.jpg',
-    tags: ['SketchUp', '3D Modeling'],
+    id: 'webgis-indonesia-radar-coverage',
+    type: 'webgis',
+    status: 'Dalam Pengembangan',
+    title: 'WebGIS Indonesia Radar Coverage',
+    location: 'Indonesia',
+    year: '2026',
+    url: '',
+    repoUrl: '',
+    thumb: '',
+    tags: ['WebGIS', 'Radar Coverage'],
     description:
-      'Membangun model 3D bangunan dan objek spasial menggunakan SketchUp untuk memperjelas bentuk fisik dan tata letak ruang.'
+      'Visualisasi spasial cakupan radar di Indonesia yang sedang dalam tahap pengembangan.'
   },
   {
     id: 'dokumentasi-lapangan',
