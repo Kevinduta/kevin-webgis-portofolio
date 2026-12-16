@@ -30,3 +30,6 @@ Desktop.ini
 node_modules/
 __pycache__/
 .venv/
+
+# Sub-proyek WebGIS dengan repo terpisah
+projects/webgis-muja-muju/
