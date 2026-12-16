@@ -32,4 +32,6 @@ __pycache__/
 .venv/
 
 # Sub-proyek WebGIS dengan repo terpisah
+projects/webgis-jalan-jogja/
+projects/webgis-macan-putih/
 projects/webgis-muja-muju/
