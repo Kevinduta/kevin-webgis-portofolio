@@ -13,7 +13,7 @@
 }
 
 .leaflet-container {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 @media print {
@@ -103,3 +103,31 @@
     display: none !important;
   }
 }
+
+/* Tema lembar peta */
+@media screen {
+  h1, h2 { font-stretch: 122%; }
+  body:has(#preview-modal.flex), body:has(#cv-modal.flex) { overflow: hidden; }
+  :focus-visible { outline: 3px solid #e8590c; outline-offset: 2px; }
+
+  #hero { position: relative; overflow: hidden; background: #0e2433; border: 6px double #88a1aa; padding: 3.25rem 2rem; }
+  #contours { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #5fb3b3; opacity: .28; }
+  .grat { position: absolute; left: 1rem; font-size: 11px; color: #a9c3cb; font-variant-numeric: tabular-nums; }
+  .grat.top { top: .6rem; } .grat.bottom { bottom: .6rem; }
+  #hero h1 { color: #fff; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; }
+  #hero p { color: #d5e0e3; }
+  #hero span.rounded-md { background: transparent; border-color: #546f7b; color: #e8eff0; }
+  #hero a[href="#projects"] { background: #e8590c; color: #0e2433; font-weight: 700; }
+  #hero .rounded-full.relative { border: 3px solid #fff; outline: 1px dashed #e8590c; outline-offset: 7px; }
+  #profile-slider-dots button { background: #88a1aa; }
+  #profile-slider-dots button.w-5 { background: #e8590c; }
+
+  main h2.text-xl { font-size: 1.5rem; }
+  .filter-btn.active { box-shadow: inset 0 -3px #e8590c; }
+  #portfolio-grid article:hover { border-color: #0f6e7c; box-shadow: 4px 4px 0 #0f6e7c; }
+  #experience-list .cv-entry { position: relative; border-color: #a8733a; }
+  #experience-list .cv-entry::before { content: ""; position: absolute; left: -8px; top: 3px; border: 7px solid transparent; border-top: 0; border-bottom: 12px solid #e8590c; }
+  #skills-list > div { border-left: 4px solid #0f6e7c; }
+}
+
+@media (max-width: 640px) { #hero { padding: 2.75rem 1.1rem; } }

@@ -7,15 +7,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          colors: { neutral: { 50:'#f4f7f7',100:'#e8eff0',200:'#d5e0e3',300:'#bccdd2',400:'#88a1aa',500:'#546f7b',600:'#415b68',700:'#2c4654',800:'#19313f',900:'#0e2433',950:'#07141e' } },
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Archivo', 'sans-serif'],
           }
         }
       }
@@ -26,7 +27,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="assets/css/dashboard.css" />
 </head>
-<body class="bg-[#fafafa] text-neutral-800 text-sm font-sans antialiased selection:bg-neutral-900 selection:text-white">
+<body class="bg-neutral-50 text-neutral-800 text-sm font-sans antialiased selection:bg-neutral-900 selection:text-white">
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -66,12 +67,11 @@
   <main id="top" class="max-w-5xl mx-auto px-5 py-12 space-y-16">
 
     <!-- 1. Hero / Profil -->
-    <section class="pt-2 pb-4 border-b border-neutral-200">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10">
+    <section id="hero">
+      <svg id="contours" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <span class="grat top">110°20′ BT &nbsp; | &nbsp; 110°22′ &nbsp; | &nbsp; 110°24′</span><span class="grat bottom">Yogyakarta, 7°48′ LS · WGS 84</span>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 relative">
         <div class="space-y-4 max-w-2xl">
-          <p class="text-xs font-semibold tracking-wider uppercase text-neutral-500">
-            GEODESI &bull; GIS &bull; WEBGIS
-          </p>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 leading-tight">
             Kevin Duta Mulia, S.T.
           </h1>
@@ -124,7 +124,6 @@
     <section id="projects" class="scroll-mt-28 space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="space-y-1 max-w-xl">
-          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">PROYEK &amp; KARYA</p>
           <h2 class="text-xl font-bold tracking-tight text-neutral-900">Portofolio Geospasial</h2>
           <p class="text-sm text-neutral-600 leading-relaxed">
             Kumpulan proyek pemetaan, analisis spasial, pengembangan WebGIS, dan dokumentasi lapangan.
@@ -146,11 +145,11 @@
     <section id="career-map-section" class="scroll-mt-28 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div class="max-w-2xl space-y-1">
-          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Sebaran Wilayah</p>
           <h2 class="text-xl font-bold tracking-tight text-neutral-900">Peta Lokasi Kerja &amp; Proyek</h2>
           <p class="text-sm text-neutral-600 leading-relaxed">
             Lokasi penugasan, survei lapangan, dan proyek geospasial yang pernah dikerjakan.
           </p>
+          <p id="map-coord" class="text-xs text-neutral-600" style="font-variant-numeric:tabular-nums">Arahkan kursor ke peta untuk membaca koordinat.</p>
           <p id="career-map-status" class="text-xs text-neutral-500 pt-0.5">
             Memuat lokasi…
           </p>
@@ -210,7 +209,6 @@
     <section id="contact" class="scroll-mt-28 pt-8 border-t border-neutral-200">
       <div class="bg-white rounded-xl border border-neutral-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-1.5 max-w-md">
-          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Kontak &amp; Tautan</p>
           <h2 class="text-xl font-bold tracking-tight text-neutral-900">Hubungi Saya</h2>
           <p class="text-sm text-neutral-600 leading-relaxed">
             Terbuka untuk peluang profesional, kolaborasi proyek geospasial, pengembangan WebGIS, serta diskusi terkait pemetaan dan analisis spasial.
@@ -218,7 +216,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm w-full md:w-auto">
-          <button onclick="copyContact('kevinduta93@gmail.com', 'Email')" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-[#fafafa] text-left transition-colors">
+          <button onclick="copyContact('kevinduta93@gmail.com', 'Email')" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-neutral-50 text-left transition-colors">
             <div>
               <div class="text-xs text-neutral-500">Email</div>
               <div class="font-medium text-neutral-900 mt-0.5">kevinduta93@gmail.com</div>
@@ -226,7 +224,7 @@
             <i class="fa-regular fa-copy text-neutral-500"></i>
           </button>
 
-          <button onclick="copyContact('+6285713199316', 'Nomor telepon')" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-[#fafafa] text-left transition-colors">
+          <button onclick="copyContact('+6285713199316', 'Nomor telepon')" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-neutral-50 text-left transition-colors">
             <div>
               <div class="text-xs text-neutral-500">Telepon / WhatsApp</div>
               <div class="font-medium text-neutral-900 mt-0.5">+62 857-1319-9316</div>
@@ -234,7 +232,7 @@
             <i class="fa-regular fa-copy text-neutral-500"></i>
           </button>
 
-          <a href="https://github.com/Kevinduta" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-[#fafafa] transition-colors">
+          <a href="https://github.com/Kevinduta" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-neutral-50 transition-colors">
             <div>
               <div class="text-xs text-neutral-500">GitHub</div>
               <div class="font-medium text-neutral-900 mt-0.5">github.com/Kevinduta</div>
@@ -242,7 +240,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-neutral-500"></i>
           </a>
 
-          <a href="https://www.linkedin.com/in/kevindutamulia34" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-[#fafafa] transition-colors">
+          <a href="https://www.linkedin.com/in/kevindutamulia34" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 px-4 py-3 rounded-lg border border-neutral-200 hover:border-neutral-300 bg-neutral-50 transition-colors">
             <div>
               <div class="text-xs text-neutral-500">LinkedIn</div>
               <div class="font-medium text-neutral-900 mt-0.5">Kevin Duta Mulia</div>
@@ -276,7 +274,7 @@
           </button>
         </div>
       </div>
-      <div id="preview-body" class="flex-1 overflow-y-auto p-4 sm:p-5 bg-[#fafafa] space-y-4"></div>
+      <div id="preview-body" class="flex-1 overflow-y-auto p-4 sm:p-5 bg-neutral-50 space-y-4"></div>
     </div>
   </div>
 

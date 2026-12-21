@@ -59,7 +59,6 @@ const PORTFOLIO_ITEMS = [
     year: '2026',
     url: 'https://kevinduta.github.io/webgis-muja-muju/',
     repoUrl: 'https://github.com/Kevinduta/webgis-muja-muju',
-    repoUrl: '',
     thumb: 'assets/img/thumbs/webgis-muja-muju.jpg',
     tags: ['QGIS', 'GeoJSON', 'Leaflet', 'Aset & Infrastruktur'],
     description:
@@ -365,7 +364,7 @@ function renderPortfolio() {
   grid.innerHTML = items.map(item => {
     const hasAction = Boolean(item.url || item.pdfUrl || (item.docs && item.docs.length) || (item.gallery && item.gallery.length));
     const cardClickAttr = hasAction
-      ? `onclick="openPreviewModal('${item.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPreviewModal('${item.id}');}"`
+      ? `onclick="openPreviewModal('${item.id}')" role="button" tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openPreviewModal('${item.id}');}"`
       : '';
 
     return `
@@ -426,7 +425,11 @@ let careerMap = null;
 async function initCareerMap() {
   const mapEl = document.getElementById('career-map');
   const statusEl = document.getElementById('career-map-status');
-  if (!mapEl || typeof L === 'undefined') return;
+  if (!mapEl) return;
+  if (typeof L === 'undefined') {
+    statusEl.textContent = 'Peta gagal dimuat. Periksa koneksi internet, lalu muat ulang.';
+    return;
+  }
 
   careerMap = L.map('career-map', {
     center: [-7.7956, 110.3695],
@@ -440,6 +443,13 @@ async function initCareerMap() {
 
   const satelit = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles &copy; Esri'
+  });
+
+  L.control.scale({ imperial: false }).addTo(careerMap);
+  careerMap.on('mousemove', ({ latlng }) => {
+    const p = latlng.wrap();
+    document.getElementById('map-coord').textContent =
+      `Lintang ${p.lat.toFixed(5)}°, bujur ${p.lng.toFixed(5)}° (WGS 84)`;
   });
 
   L.control.layers({ 'Peta': osm, 'Satelit': satelit }).addTo(careerMap);
@@ -461,7 +471,7 @@ async function initCareerMap() {
         L.marker([pt.lat, pt.lng])
           .addTo(careerMap)
           .bindPopup(`
-            <div style="font-family:Inter,sans-serif; min-width:185px;">
+            <div style="font-family:Archivo,sans-serif; min-width:185px;">
               <div style="font-size:11px; color:#525252;">${contextLabel}${pt.period || ''}</div>
               <strong style="font-size:13px; color:#171717;">${pt.title || 'Lokasi'}</strong><br/>
               <span style="font-size:12px; color:#404040;">${pt.role || ''}</span>
@@ -796,11 +806,18 @@ function closeCVModal() {
 }
 
 function copyContact(text, label) {
-  navigator.clipboard?.writeText(text);
+  const copy = navigator.clipboard
+    ? navigator.clipboard.writeText(text)
+    : Promise.reject();
+  copy.then(() => showToast(`${label} disalin`))
+      .catch(() => showToast(`Gagal menyalin. Salin manual: ${text}`));
+}
+
+function showToast(message) {
   const container = document.getElementById('toast-container');
   const toast = document.createElement('div');
   toast.className = 'bg-neutral-900 text-white px-4 py-2.5 rounded-lg shadow-md text-xs sm:text-sm font-medium';
-  toast.textContent = `${label} disalin`;
+  toast.textContent = message;
   container.appendChild(toast);
   setTimeout(() => toast.remove(), 2200);
 }
@@ -905,4 +922,36 @@ window.addEventListener('DOMContentLoaded', () => {
   renderPortfolio();
   renderExperienceAndSkills();
   initCareerMap();
+  drawContours();
+  ['preview-modal', 'cv-modal'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      if (e.target.id !== id) return;
+      id === 'cv-modal' ? closeCVModal() : closePreviewModal();
+    });
+  });
 });
+// Escape menutup modal; lightbox ditutup lebih dulu oleh handler-nya sendiri
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const lb = document.getElementById('image-lightbox');
+  if (lb && !lb.classList.contains('hidden')) return;
+  closePreviewModal();
+  closeCVModal();
+}, true);
+
+// Garis kontur dekoratif di bagian profil
+function drawContours() {
+  const svg = document.getElementById('contours');
+  if (!svg) return;
+  let paths = '';
+  for (let i = 1; i <= 16; i++) {
+    let d = '';
+    for (let k = 0; k <= 72; k++) {
+      const a = (k % 72) / 72 * Math.PI * 2;
+      const r = i * 34 * (1 + 0.16 * Math.sin(3 * a + i * 0.25) + 0.08 * Math.cos(5 * a - i * 0.4));
+      d += `${k ? 'L' : 'M'}${(790 + r * Math.cos(a)).toFixed(1)} ${(240 + r * 0.72 * Math.sin(a)).toFixed(1)}`;
+    }
+    paths += `<path d="${d}Z" stroke-width="${i % 5 ? 0.8 : 2}"/>`;
+  }
+  svg.innerHTML = paths;
+}
