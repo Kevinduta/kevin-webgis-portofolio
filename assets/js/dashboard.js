@@ -75,14 +75,14 @@ const PORTFOLIO_ITEMS = [
     gallery: [
       { src: 'assets/img/field-docs/skripsi-01.jpg', caption: 'Sidang Skripsi' },
       { src: 'assets/img/field-docs/skripsi-02.jpg', caption: 'Sidang Skripsi' },
-      { src: 'assets/img/field-docs/skripsi-03.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
-      { src: 'assets/img/field-docs/skripsi-04.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
-      { src: 'assets/img/field-docs/skripsi-05.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
-      { src: 'assets/img/field-docs/skripsi-06.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
-      { src: 'assets/img/field-docs/skripsi-07.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
-      { src: 'assets/img/field-docs/skripsi-08.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
-      { src: 'assets/img/field-docs/skripsi-09.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
-      { src: 'assets/img/field-docs/skripsi-10.jpg', caption: 'Presentasi hasil skripsi kepada Walikota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-03.jpg', caption: 'Presentasi hasil skripsi kepada Wali Kota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-04.jpg', caption: 'Presentasi hasil skripsi kepada Wali Kota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-05.jpg', caption: 'Presentasi hasil skripsi kepada Wali Kota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-06.jpg', caption: 'Presentasi hasil skripsi kepada Wali Kota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-07.jpg', caption: 'Presentasi hasil skripsi kepada Wali Kota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-08.jpg', caption: 'Presentasi hasil skripsi kepada Wali Kota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-09.jpg', caption: 'Presentasi hasil skripsi kepada Wali Kota dan Kepala Bappeda' },
+      { src: 'assets/img/field-docs/skripsi-10.jpg', caption: 'Presentasi hasil skripsi kepada Wali Kota dan Kepala Bappeda' },
       { src: 'assets/img/field-docs/skripsi-11.jpg', caption: 'Survei lokasi Unit Pengolahan Sampah' },
       { src: 'assets/img/field-docs/skripsi-12.jpg', caption: 'Survei rute armada truk sampah' },
       { src: 'assets/img/field-docs/skripsi-13.jpg', caption: 'Survei rute armada truk sampah' },
@@ -92,7 +92,7 @@ const PORTFOLIO_ITEMS = [
     thumb: 'assets/img/thumbs/skripsi.png',
     tags: ['VRP', 'Analisis Jaringan', 'Skripsi'],
     description:
-      'Pemetaan Wilayah Layanan Depo Sampah dan Optimasi Rute Pengangkutan Sampah berbasis Vehicle Routing Problem (VRP) di Kota Yogyakarta, dipresentasikan kepada Walikota dan Bappeda.'
+      'Pemetaan Wilayah Layanan Depo Sampah dan Optimasi Rute Pengangkutan Sampah berbasis Vehicle Routing Problem (VRP) di Kota Yogyakarta, dipresentasikan kepada Wali Kota dan Bappeda.'
   },
   {
     id: 'kerja-praktik-atrbpn',
@@ -194,13 +194,13 @@ const PORTFOLIO_ITEMS = [
 const EXPERIENCES = [
   {
     id: 'exp-ugm',
-    role: 'Proyek Penelitian',
+    role: 'Asisten Penelitian',
     org: 'Departemen Teknik Geodesi, UGM — Supervisor: Ir. Heri Sutanta, S.T., M.Sc., Ph.D.',
     period: 'April 2026 – Sekarang',
     context: 'Basis data jaringan jalan dan sistem pengangkutan sampah per RW di Kota Yogyakarta.',
     bullets: [
       'Merencanakan dan melaksanakan pemutakhiran seluruh jaringan jalan Kota Yogyakarta (±32,5 km²) secara mandiri, mulai dari survei lapangan (jejak GPS, koordinat, foto bergeotag) hingga pengolahan atribut jalan (nama, jenis jalan, aksesibilitas kendaraan).',
-      'Mendigitasi jaringan serta menyusun geometri dan atribut di QGIS menjadi dataset siap analisis spasial lanjutan, lalu menyajikannya melalui WebGIS interaktif.',
+      'Mendigitasi jaringan serta menyusun geometri dan atribut di QGIS sebagai dasar analisis area layanan (service area) fasilitas kesehatan dan pemadam kebakaran serta pengembangan WebGIS interaktif.',
       'Melakukan survei depo sampah dan rute penggerobak sampah per RW, kemudian mengolah dan memverifikasi data menjadi basis data spasial untuk analisis jaringan dan kajian rute.'
     ],
     gallery: [
@@ -230,7 +230,7 @@ const EXPERIENCES = [
       { src: 'assets/img/field-docs/exp-lpmk-02.jpg', caption: 'Presentasi WebGIS Kelurahan dalam agenda Musrenbang' },
       { src: 'assets/img/field-docs/exp-lpmk-03.jpg', caption: 'Presentasi WebGIS Kelurahan dalam agenda Musrenbang' },
       { src: 'assets/img/field-docs/exp-lpmk-04.jpg', caption: 'Presentasi WebGIS Kelurahan dalam agenda Musrenbang' },
-      { src: 'assets/img/field-docs/exp-lpmk-05.jpg', caption: 'Bersama Walikota Yogyakarta dalam kegiatan pembangunan Kelurahan' }
+      { src: 'assets/img/field-docs/exp-lpmk-05.jpg', caption: 'Bersama Wali Kota Yogyakarta dalam kegiatan pembangunan Kelurahan' }
     ],
     documents: [
       { label: 'SK LPMK Muja Muju', url: 'assets/docs/certificates/sk-lpmk-muja-muju.pdf' }
@@ -245,7 +245,7 @@ const EXPERIENCES = [
     bullets: [
       'Melakukan survei GNSS berbasis CORS (ketelitian tingkat sentimeter) untuk pengukuran ulang dan pemecahan bidang tanah.',
       'Mendigitasi dan memvalidasi lebih dari 500 bidang tanah, termasuk penyelesaian tumpang tindih batas dengan peta dasar foto udara, untuk mendukung PTSL dan percepatan Kabupaten Lengkap.',
-      'Melakukan alih media dan validasi Buku Tanah serta Surat Ukur Elektronik (SU-el) melalui SITATA dan portal ATR/BPN, serta mengontrol kualitas topologi dan memutakhirkan data persil dengan AutoCAD Map 3D dan plugin GeoKKP.'
+      'Melakukan alih media dan validasi Buku Tanah serta Surat Ukur menjadi dokumen elektronik melalui SITATA dan portal ATR/BPN, serta mengontrol kualitas topologi dan memutakhirkan data persil dengan AutoCAD Map 3D dan plugin GeoKKP.'
     ],
     gallery: [
       { src: 'assets/img/field-docs/exp-kp-01.jpg', caption: 'Pengukuran HGB Pertamina Menggunakan GNSS CORS' },
@@ -422,6 +422,7 @@ function filterPortfolio(filter) {
 }
 
 let careerMap = null;
+let careerBounds = [];
 
 async function initCareerMap() {
   const mapEl = document.getElementById('career-map');
@@ -491,6 +492,7 @@ async function initCareerMap() {
     });
 
     if (bounds.length > 0) {
+      careerBounds = bounds;
       careerMap.fitBounds(bounds, { padding: [36, 36] });
       statusEl.textContent = '';
     }
@@ -501,7 +503,10 @@ async function initCareerMap() {
 
 function resetCareerMap() {
   document.querySelectorAll('.chip.on').forEach(el => el.classList.remove('on'));
-  if (careerMap) careerMap.closePopup().flyTo([-7.7956, 110.3695], 8, { duration: 0.7 });
+  if (!careerMap) return;
+  careerMap.closePopup();
+  if (careerBounds.length) careerMap.flyToBounds(careerBounds, { padding: [36, 36], duration: 0.7 });
+  else careerMap.flyTo([-7.7956, 110.3695], 8, { duration: 0.7 });
 }
 
 function buildExperienceCardHTML(exp, includeActions = true) {
@@ -894,6 +899,9 @@ function handleProfileImgError(imgEl) {
 function startProfileAutoSlide() {
   stopProfileAutoSlide();
   if (PROFILE_PHOTOS.length <= 1) return;
+  // jangan putar otomatis saat kursor di atas foto atau pengguna meminta gerakan minimal
+  const box = document.getElementById('profile-slider-img')?.parentElement;
+  if (box?.matches(':hover') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   profileSlideTimer = setInterval(() => {
     activeProfileIndex = (activeProfileIndex + 1) % PROFILE_PHOTOS.length;
     renderProfileSlider();
