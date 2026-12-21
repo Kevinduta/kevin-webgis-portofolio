@@ -357,9 +357,10 @@ let activeGalleryIndex = 0;
 
 function renderPortfolio() {
   const grid = document.getElementById('portfolio-grid');
-  const items = activeFilter === 'all'
-    ? PORTFOLIO_ITEMS
-    : PORTFOLIO_ITEMS.filter(item => item.type === activeFilter);
+  const query = (document.getElementById('portfolio-search')?.value || '').trim().toLowerCase();
+  const items = PORTFOLIO_ITEMS.filter(item =>
+    (activeFilter === 'all' || item.type === activeFilter) &&
+    [item.title, item.location, item.description, ...item.tags].join(' ').toLowerCase().includes(query));
 
   grid.innerHTML = items.map(item => {
     const hasAction = Boolean(item.url || item.pdfUrl || (item.docs && item.docs.length) || (item.gallery && item.gallery.length));
@@ -406,7 +407,7 @@ function renderPortfolio() {
         </div>
       </article>
     `;
-  }).join('');
+  }).join('') || '<p class="text-sm text-neutral-600">Tidak ada proyek yang cocok. Coba kata kunci lain atau pilih Semua.</p>';
 }
 
 function filterPortfolio(filter) {
@@ -446,11 +447,6 @@ async function initCareerMap() {
   });
 
   L.control.scale({ imperial: false }).addTo(careerMap);
-  careerMap.on('mousemove', ({ latlng }) => {
-    const p = latlng.wrap();
-    document.getElementById('map-coord').textContent =
-      `Lintang ${p.lat.toFixed(5)}°, bujur ${p.lng.toFixed(5)}° (WGS 84)`;
-  });
 
   L.control.layers({ 'Peta': osm, 'Satelit': satelit }).addTo(careerMap);
 
@@ -468,10 +464,10 @@ async function initCareerMap() {
     points.forEach(pt => {
       if (typeof pt.lat === 'number' && typeof pt.lng === 'number') {
         const contextLabel = pt.category ? `${pt.category} · ` : '';
-        L.marker([pt.lat, pt.lng])
+        const marker = L.circleMarker([pt.lat, pt.lng], { radius: 8, color: '#fff', weight: 2, fillColor: '#1d4ed8', fillOpacity: 1 })
           .addTo(careerMap)
           .bindPopup(`
-            <div style="font-family:Archivo,sans-serif; min-width:185px;">
+            <div style="font-family:Inter,sans-serif; min-width:185px;">
               <div style="font-size:11px; color:#525252;">${contextLabel}${pt.period || ''}</div>
               <strong style="font-size:13px; color:#171717;">${pt.title || 'Lokasi'}</strong><br/>
               <span style="font-size:12px; color:#404040;">${pt.role || ''}</span>
@@ -479,12 +475,24 @@ async function initCareerMap() {
             </div>
           `);
         bounds.push([pt.lat, pt.lng]);
+
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.textContent = pt.title || 'Lokasi';
+        chip.onclick = () => {
+          document.querySelectorAll('.chip').forEach(el => el.classList.toggle('on', el === chip));
+          careerMap.closePopup();
+          careerMap.once('moveend', () => marker.openPopup());
+          careerMap.flyTo([pt.lat, pt.lng], 13, { duration: 1.2 });
+        };
+        document.getElementById('map-places').appendChild(chip);
       }
     });
 
     if (bounds.length > 0) {
       careerMap.fitBounds(bounds, { padding: [36, 36] });
-      statusEl.textContent = `${bounds.length} lokasi tercatat.`;
+      statusEl.textContent = '';
     }
   } catch (_) {
     statusEl.textContent = 'Lokasi belum dapat dimuat.';
@@ -492,7 +500,8 @@ async function initCareerMap() {
 }
 
 function resetCareerMap() {
-  if (careerMap) careerMap.flyTo([-7.7956, 110.3695], 8, { duration: 0.7 });
+  document.querySelectorAll('.chip.on').forEach(el => el.classList.remove('on'));
+  if (careerMap) careerMap.closePopup().flyTo([-7.7956, 110.3695], 8, { duration: 0.7 });
 }
 
 function buildExperienceCardHTML(exp, includeActions = true) {
@@ -839,10 +848,29 @@ function renderProfileSlider() {
   if (!imgEl || !PROFILE_PHOTOS.length) return;
 
   const current = PROFILE_PHOTOS[activeProfileIndex];
-  if (fallbackEl) fallbackEl.style.display = 'none';
-  imgEl.style.display = 'block';
-  imgEl.alt = current.alt || 'Foto profil Kevin Duta Mulia';
-  imgEl.src = current.src;
+  const show = () => {
+    if (fallbackEl) fallbackEl.style.display = 'none';
+    imgEl.style.display = 'block';
+    imgEl.alt = current.alt;
+    imgEl.src = current.src;
+  };
+  if (imgEl.getAttribute('src') !== current.src) {
+    // muat dulu di belakang layar, lalu lebur dari foto lama ke foto baru
+    const next = new Image();
+    next.onload = () => {
+      if (PROFILE_PHOTOS[activeProfileIndex] !== current) return;
+      imgEl.parentElement.querySelectorAll('.fade-old').forEach(el => el.remove());
+      const old = imgEl.cloneNode();
+      old.removeAttribute('id');
+      old.removeAttribute('onerror');
+      old.classList.add('fade-old');
+      imgEl.after(old);
+      show();
+      setTimeout(() => old.remove(), 1000);
+    };
+    next.onerror = show;
+    next.src = current.src;
+  }
 
   if (dotsEl) {
     dotsEl.innerHTML = PROFILE_PHOTOS.map((_, idx) => {
@@ -939,19 +967,65 @@ document.addEventListener('keydown', e => {
   closeCVModal();
 }, true);
 
-// Garis kontur dekoratif di bagian profil
+// Garis kontur yang bergerak pelan dan mengikuti kursor
 function drawContours() {
   const svg = document.getElementById('contours');
   if (!svg) return;
-  let paths = '';
-  for (let i = 1; i <= 16; i++) {
+  const hero = svg.parentElement;
+  const paths = Array.from({ length: 16 }, (_, i) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('stroke-width', (i + 1) % 5 ? 0.8 : 1.8);
+    return svg.appendChild(p);
+  });
+  let x = 790, y = 240, tx = x, ty = y, visible = true, last = 0;
+
+  const draw = t => paths.forEach((path, n) => {
+    const i = n + 1;
     let d = '';
-    for (let k = 0; k <= 72; k++) {
-      const a = (k % 72) / 72 * Math.PI * 2;
-      const r = i * 34 * (1 + 0.16 * Math.sin(3 * a + i * 0.25) + 0.08 * Math.cos(5 * a - i * 0.4));
-      d += `${k ? 'L' : 'M'}${(790 + r * Math.cos(a)).toFixed(1)} ${(240 + r * 0.72 * Math.sin(a)).toFixed(1)}`;
+    for (let k = 0; k < 72; k++) {
+      const a = k / 72 * Math.PI * 2;
+      const r = i * 34 * (1 + 0.16 * Math.sin(3 * a + i * 0.25 + t) + 0.08 * Math.cos(5 * a - i * 0.4 - t * 0.7));
+      d += `${k ? 'L' : 'M'}${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * 0.72 * Math.sin(a)).toFixed(1)}`;
     }
-    paths += `<path d="${d}Z" stroke-width="${i % 5 ? 0.8 : 2}"/>`;
-  }
-  svg.innerHTML = paths;
+    path.setAttribute('d', d + 'Z');
+  });
+
+  draw(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hero.addEventListener('pointermove', e => {
+    const box = hero.getBoundingClientRect();
+    tx = 790 + ((e.clientX - box.left) / box.width - 0.5) * 160;
+    ty = 240 + ((e.clientY - box.top) / box.height - 0.5) * 110;
+  });
+  hero.addEventListener('pointerleave', () => { tx = 790; ty = 240; });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(hero);
+  const frame = now => {
+    requestAnimationFrame(frame);
+    if (!visible || now - last < 33) return;
+    last = now;
+    x += (tx - x) * 0.05;
+    y += (ty - y) * 0.05;
+    draw(now / 4000);
+  };
+  requestAnimationFrame(frame);
 }
+
+// Pencarian, bilah progres, dan penanda menu aktif
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('portfolio-search').addEventListener('input', renderPortfolio);
+  const bar = document.getElementById('progress');
+  const links = document.querySelectorAll('header nav a');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    let current = '';
+    ['projects', 'career-map-section', 'experience', 'contact'].forEach(id => {
+      if (document.getElementById(id).getBoundingClientRect().top < innerHeight * 0.4) current = '#' + id;
+    });
+    if (max > 0 && scrollY >= max - 4) current = '#contact';
+    links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === current));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+});

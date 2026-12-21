@@ -7,16 +7,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: { neutral: { 50:'#f4f7f7',100:'#e8eff0',200:'#d5e0e3',300:'#bccdd2',400:'#88a1aa',500:'#546f7b',600:'#415b68',700:'#2c4654',800:'#19313f',900:'#0e2433',950:'#07141e' } },
           fontFamily: {
-            sans: ['Archivo', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
           }
         }
       }
@@ -27,11 +26,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="assets/css/dashboard.css" />
 </head>
-<body class="bg-neutral-50 text-neutral-800 text-sm font-sans antialiased selection:bg-neutral-900 selection:text-white">
+<body class="bg-[#fafafa] text-neutral-800 text-sm font-sans antialiased selection:bg-neutral-900 selection:text-white">
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Topbar Minimalis -->
+  <div id="progress"></div>
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80">
     <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="font-semibold text-sm tracking-tight text-neutral-900 shrink-0">
@@ -69,7 +69,6 @@
     <!-- 1. Hero / Profil -->
     <section id="hero">
       <svg id="contours" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-      <span class="grat top">110°20′ BT &nbsp; | &nbsp; 110°22′ &nbsp; | &nbsp; 110°24′</span><span class="grat bottom">Yogyakarta, 7°48′ LS · WGS 84</span>
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 relative">
         <div class="space-y-4 max-w-2xl">
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 leading-tight">
@@ -138,6 +137,8 @@
         </div>
       </div>
 
+      <input id="portfolio-search" type="search" aria-label="Cari proyek" placeholder="Cari proyek, lokasi, atau alat (mis. QGIS)" class="w-full sm:w-80 px-3 py-2 rounded-lg border border-neutral-300 bg-white text-sm" />
+
       <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
@@ -149,7 +150,6 @@
           <p class="text-sm text-neutral-600 leading-relaxed">
             Lokasi penugasan, survei lapangan, dan proyek geospasial yang pernah dikerjakan.
           </p>
-          <p id="map-coord" class="text-xs text-neutral-600" style="font-variant-numeric:tabular-nums">Arahkan kursor ke peta untuk membaca koordinat.</p>
           <p id="career-map-status" class="text-xs text-neutral-500 pt-0.5">
             Memuat lokasi…
           </p>
@@ -159,6 +159,7 @@
         </button>
       </div>
       <div id="career-map" class="w-full h-[360px] rounded-xl border border-neutral-200 overflow-hidden bg-neutral-100 z-10"></div>
+      <div id="map-places" class="flex flex-wrap gap-2"></div>
     </section>
 
     <!-- 4. Pengalaman Profesional, Pendidikan & Keahlian -->
